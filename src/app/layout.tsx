@@ -22,7 +22,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="dark scroll-smooth">
-      <body className="min-h-screen bg-[#050711] text-[#F8FAFC] antialiased selection:bg-[#3B82F6]/30 selection:text-white">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+      </head>
+      <body className="min-h-screen bg-[#03050B] text-[#F4F7FB] antialiased selection:bg-[#4F9CF9]/30 selection:text-white">
         {children}
       </body>
     </html>

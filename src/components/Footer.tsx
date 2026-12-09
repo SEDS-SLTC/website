@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Mail } from "lucide-react";
 import { SITE_CONFIG, type SocialLink } from "@/data/site";
 
@@ -67,30 +68,31 @@ const SOCIAL_ICONS: Record<
 
 export function Footer() {
   return (
-    <footer className="relative z-10 border-t border-white/10 bg-[#04060E]">
+    <footer className="relative z-10 border-t border-white/10 bg-[#02040A]">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
-          {/* Brand */}
+          {/* Brand Column with Official SEDS SLTC Logo */}
           <div className="lg:col-span-4">
-            <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-blue-400/30 bg-blue-500/10 font-mono text-xs font-semibold text-blue-300">
-                S
-              </span>
-              <div className="flex flex-col leading-none">
-                <span className="font-heading text-sm font-bold tracking-[0.18em] text-white">
-                  {SITE_CONFIG.brand.shortTop}
-                </span>
-                <span className="font-mono text-[10px] tracking-[0.26em] text-slate-400">
-                  {SITE_CONFIG.brand.shortBottom}
-                </span>
-              </div>
-            </div>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">
+            <a
+              href="#hero"
+              aria-label="SEDS SLTC Home"
+              className="inline-flex items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7DD3FC]"
+            >
+              <Image
+                src="/sedslogo.png"
+                alt="SEDS SLTC Logo"
+                width={180}
+                height={70}
+                className="h-12 w-auto object-contain"
+              />
+            </a>
+
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#9FB0C8]">
               {SITE_CONFIG.brand.footerTagline}
             </p>
 
-            {/* Socials */}
-            <div className="mt-6 flex items-center gap-3">
+            {/* Social Links */}
+            <div className="mt-6 flex items-center gap-2.5">
               {SITE_CONFIG.socials.map((social) => {
                 const Icon = SOCIAL_ICONS[social.name];
                 return (
@@ -100,7 +102,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`SEDS SLTC on ${social.name}`}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-blue-400/40 hover:bg-blue-500/10 hover:text-white"
+                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/12 bg-white/[0.03] text-[#CBD5E1] transition-colors hover:border-[#7DD3FC]/45 hover:bg-[#4F9CF9]/10 hover:text-[#F4F7FB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC]"
                   >
                     <Icon className="h-4 w-4" />
                   </a>
@@ -111,7 +113,7 @@ export function Footer() {
 
           {/* Navigate */}
           <div className="lg:col-span-2">
-            <h3 className="font-mono text-xs tracking-[0.18em] text-slate-300 uppercase">
+            <h3 className="font-mono text-xs tracking-[0.2em] text-[#F4F7FB] uppercase">
               Navigate
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -119,7 +121,7 @@ export function Footer() {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="text-slate-400 transition-colors hover:text-white"
+                    className="text-[#9FB0C8] transition-colors hover:text-[#F4F7FB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC]"
                   >
                     {item.label}
                   </a>
@@ -130,7 +132,7 @@ export function Footer() {
 
           {/* Discover */}
           <div className="lg:col-span-2">
-            <h3 className="font-mono text-xs tracking-[0.18em] text-slate-300 uppercase">
+            <h3 className="font-mono text-xs tracking-[0.2em] text-[#F4F7FB] uppercase">
               Discover
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -138,7 +140,7 @@ export function Footer() {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="text-slate-400 transition-colors hover:text-white"
+                    className="text-[#9FB0C8] transition-colors hover:text-[#F4F7FB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC]"
                   >
                     {item.label}
                   </a>
@@ -149,18 +151,18 @@ export function Footer() {
 
           {/* Ground Control */}
           <div className="lg:col-span-4">
-            <h3 className="font-mono text-xs tracking-[0.18em] text-slate-300 uppercase">
+            <h3 className="font-mono text-xs tracking-[0.2em] text-[#F4F7FB] uppercase">
               Ground Control
             </h3>
-            <div className="mt-4 space-y-3 text-sm text-slate-400">
+            <div className="mt-4 space-y-3 text-sm text-[#9FB0C8]">
               <a
                 href={`mailto:${SITE_CONFIG.brand.email}`}
-                className="inline-flex items-center gap-2 font-mono text-xs text-blue-300 transition-colors hover:text-blue-200"
+                className="inline-flex items-center gap-2 font-mono text-xs text-[#7DD3FC] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC]"
               >
-                <Mail className="h-3.5 w-3.5" />
+                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                 {SITE_CONFIG.brand.email}
               </a>
-              <p>
+              <p className="leading-relaxed">
                 {SITE_CONFIG.brand.addressLine1}
                 <br />
                 {SITE_CONFIG.brand.addressLine2}
@@ -169,11 +171,13 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center">
+        {/* Bottom Telemetry Bar */}
+        <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-8 text-xs text-[#9FB0C8] sm:flex-row sm:items-center">
           <p>{SITE_CONFIG.brand.copyright}</p>
-          <p>{SITE_CONFIG.brand.footerTagline}</p>
-          <p className="font-mono text-slate-400">
+          <p className="font-mono text-[11px] tracking-[0.18em] uppercase">
+            {SITE_CONFIG.brand.locationIdentifier}
+          </p>
+          <p className="font-mono tabular-nums text-[#CBD5E1]">
             {SITE_CONFIG.brand.footerCoordinates}
           </p>
         </div>

@@ -11,6 +11,7 @@ interface Star {
   speedX: number;
   twinklePhase: number;
   twinkleSpeed: number;
+  warm: boolean;
 }
 
 interface ShootingStar {
@@ -43,25 +44,26 @@ export function SpaceBackground() {
     const shootingStar: ShootingStar = {
       x: 0,
       y: 0,
-      length: 120,
-      speed: 14,
-      angle: Math.PI / 6,
+      length: 130,
+      speed: 13,
+      angle: Math.PI / 6.5,
       alpha: 0,
       active: false,
     };
 
     const createStars = () => {
       const isMobile = width < 768;
-      const count = isMobile ? 48 : 96;
+      const count = isMobile ? 44 : 88;
       stars = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        radius: Math.random() * 1.35 + 0.35,
-        alpha: Math.random() * 0.55 + 0.25,
-        speedY: -(Math.random() * 0.08 + 0.02),
-        speedX: (Math.random() - 0.5) * 0.04,
+        radius: Math.random() * 1.25 + 0.3,
+        alpha: Math.random() * 0.52 + 0.22,
+        speedY: -(Math.random() * 0.065 + 0.015),
+        speedX: (Math.random() - 0.5) * 0.03,
         twinklePhase: Math.random() * Math.PI * 2,
-        twinkleSpeed: Math.random() * 0.015 + 0.005,
+        twinkleSpeed: Math.random() * 0.012 + 0.004,
+        warm: Math.random() < 0.16,
       }));
     };
 
@@ -95,20 +97,21 @@ export function SpaceBackground() {
 
         const twinkle = reducedMotion
           ? 1
-          : 0.72 + 0.28 * Math.sin(star.twinklePhase);
+          : 0.74 + 0.26 * Math.sin(star.twinklePhase);
+        const rgb = star.warm ? "244, 224, 186" : "226, 232, 240";
         ctx.beginPath();
         ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(226, 232, 240, ${(star.alpha * twinkle).toFixed(3)})`;
+        ctx.fillStyle = `rgba(${rgb}, ${(star.alpha * twinkle).toFixed(3)})`;
         ctx.fill();
       }
 
       if (!reducedMotion && width >= 768) {
-        if (!shootingStar.active && now - lastShootingCheck > 9000) {
+        if (!shootingStar.active && now - lastShootingCheck > 11000) {
           lastShootingCheck = now;
-          if (Math.random() < 0.55) {
-            shootingStar.x = Math.random() * width * 0.7 + width * 0.1;
-            shootingStar.y = Math.random() * height * 0.35;
-            shootingStar.alpha = 0.85;
+          if (Math.random() < 0.45) {
+            shootingStar.x = Math.random() * width * 0.65 + width * 0.12;
+            shootingStar.y = Math.random() * height * 0.32;
+            shootingStar.alpha = 0.75;
             shootingStar.active = true;
           }
         }
@@ -124,20 +127,20 @@ export function SpaceBackground() {
           );
           grad.addColorStop(
             0,
-            `rgba(191, 219, 254, ${shootingStar.alpha.toFixed(3)})`
+            `rgba(224, 242, 254, ${shootingStar.alpha.toFixed(3)})`
           );
-          grad.addColorStop(1, "rgba(59, 130, 246, 0)");
+          grad.addColorStop(1, "rgba(79, 156, 249, 0)");
 
           ctx.beginPath();
           ctx.moveTo(shootingStar.x, shootingStar.y);
           ctx.lineTo(shootingStar.x - dx, shootingStar.y - dy);
           ctx.strokeStyle = grad;
-          ctx.lineWidth = 1.5;
+          ctx.lineWidth = 1.25;
           ctx.stroke();
 
           shootingStar.x += Math.cos(shootingStar.angle) * shootingStar.speed;
           shootingStar.y += Math.sin(shootingStar.angle) * shootingStar.speed;
-          shootingStar.alpha -= 0.018;
+          shootingStar.alpha -= 0.017;
 
           if (shootingStar.alpha <= 0) {
             shootingStar.active = false;
@@ -145,26 +148,41 @@ export function SpaceBackground() {
         }
       }
 
-      if (!reducedMotion) {
+      if (!reducedMotion && !document.hidden) {
         animationFrameId = window.requestAnimationFrame(drawFrame);
       }
     };
 
-    const handleMotionChange = (e: MediaQueryListEvent) => {
-      reducedMotion = e.matches;
+    const startLoop = () => {
       window.cancelAnimationFrame(animationFrameId);
       drawFrame(performance.now());
     };
 
+    const handleMotionChange = (e: MediaQueryListEvent) => {
+      reducedMotion = e.matches;
+      startLoop();
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        window.cancelAnimationFrame(animationFrameId);
+      } else {
+        lastShootingCheck = performance.now();
+        startLoop();
+      }
+    };
+
     resize();
-    drawFrame(performance.now());
+    startLoop();
     window.addEventListener("resize", resize);
     motionQuery.addEventListener("change", handleMotionChange);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
       window.cancelAnimationFrame(animationFrameId);
       window.removeEventListener("resize", resize);
       motionQuery.removeEventListener("change", handleMotionChange);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
   }, []);
 
@@ -173,25 +191,18 @@ export function SpaceBackground() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {/* Subtle nebula atmosphere */}
+      {/* Lightweight atmospheric radial wash (zero heavy CSS blur filters) */}
       <div
-        className="absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full opacity-25 blur-[140px]"
+        className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle, rgba(37,99,235,0.42) 0%, rgba(15,23,42,0) 72%)",
-        }}
-      />
-      <div
-        className="absolute bottom-[-15%] left-[-10%] h-[460px] w-[460px] rounded-full opacity-20 blur-[140px]"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(99,102,241,0.32) 0%, rgba(5,7,17,0) 72%)",
+            "radial-gradient(62% 48% at 86% 8%, rgba(37, 99, 235, 0.11) 0%, rgba(3, 5, 11, 0) 70%), radial-gradient(50% 42% at 12% 92%, rgba(99, 102, 241, 0.08) 0%, rgba(3, 5, 11, 0) 68%)",
         }}
       />
 
-      {/* Faint orbital arc */}
+      {/* Delicate celestial meridian & orbital arcs */}
       <svg
-        className="absolute inset-0 h-full w-full opacity-[0.045]"
+        className="absolute inset-0 h-full w-full opacity-[0.04]"
         viewBox="0 0 1440 900"
         fill="none"
         preserveAspectRatio="xMidYMid slice"
@@ -201,21 +212,21 @@ export function SpaceBackground() {
           cy="450"
           r="560"
           stroke="#93C5FD"
-          strokeWidth="1"
-          strokeDasharray="6 12"
+          strokeWidth="0.9"
+          strokeDasharray="5 12"
         />
         <ellipse
           cx="720"
           cy="450"
-          rx="740"
-          ry="280"
+          rx="760"
+          ry="270"
           transform="rotate(-14 720 450)"
-          stroke="#60A5FA"
-          strokeWidth="1"
+          stroke="#7DD3FC"
+          strokeWidth="0.9"
         />
       </svg>
 
-      {/* Lightweight starfield canvas */}
+      {/* Lightweight visibility-aware starfield canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
     </div>
   );
