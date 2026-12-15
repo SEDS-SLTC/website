@@ -1,12 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
-import { Reveal } from "@/components/Reveal";
+import { Reveal } from "@/components/ui/Reveal";
 
 export function JoinSection() {
   return (
     <section
       id="join"
-      className="relative z-10 overflow-hidden border-t border-white/[0.08] py-28 sm:py-36"
+      className="relative z-10 overflow-hidden border-t border-white/[0.08] py-20 sm:py-24 lg:py-28"
     >
       {/* Subtle Concentric Orbital Launchpad Backdrop */}
       <div
@@ -57,9 +57,11 @@ export function JoinSection() {
       <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <Reveal>
           <div className="inline-flex items-center gap-3 font-mono text-xs tracking-[0.22em] uppercase">
-            <span className="tabular-nums text-[#7DD3FC]">07</span>
-            <span className="h-px w-6 bg-white/25" aria-hidden="true" />
-            <span className="text-[#9FB0C8]">JOIN THE MISSION</span>
+            <span className="h-px w-6 bg-[#7DD3FC]/60" aria-hidden="true" />
+            <span className="text-[#9FB0C8]">
+              {SITE_CONFIG.join.identifier}
+            </span>
+            <span className="h-px w-6 bg-[#7DD3FC]/60" aria-hidden="true" />
           </div>
 
           <h2 className="mx-auto mt-5 max-w-3xl font-heading text-3xl leading-[1.08] font-bold tracking-[-0.028em] text-[#F4F7FB] sm:text-5xl lg:text-[3.5rem]">

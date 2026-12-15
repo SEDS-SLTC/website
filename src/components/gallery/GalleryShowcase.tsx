@@ -11,98 +11,86 @@ import {
   X,
 } from "lucide-react";
 import { GALLERY_COLLECTIONS, type GalleryCollection } from "@/data/events";
-import { Reveal } from "@/components/Reveal";
 import { ModalDialog } from "@/components/ui/ModalDialog";
-import { SectionHeader } from "@/components/ui/SectionHeader";
+import { Reveal } from "@/components/ui/Reveal";
 
-interface CollectionTileProps {
+export interface CollectionTileProps {
   collection: GalleryCollection;
   index: number;
-  featured?: boolean;
   onOpen: (collection: GalleryCollection) => void;
 }
 
-function CollectionTile({
+export function CollectionTile({
   collection,
   index,
-  featured = false,
   onOpen,
 }: CollectionTileProps) {
   return (
-    <button
-      type="button"
-      onClick={() => onOpen(collection)}
-      className={`group relative flex w-full flex-col justify-end overflow-hidden rounded-2xl border border-white/12 bg-[#080D1A] text-left transition-all duration-300 hover:border-[#7DD3FC]/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC] ${
-        featured
-          ? "min-h-[340px] sm:min-h-[400px] lg:h-full lg:min-h-[480px]"
-          : "min-h-[240px] sm:min-h-[250px] lg:min-h-[230px]"
-      }`}
-    >
-      {/* Full-bleed Cover Photography */}
-      <Image
-        src={collection.coverImage}
-        alt={collection.coverAlt}
-        fill
-        sizes={
-          featured
-            ? "(max-width: 1024px) 100vw, 58vw"
-            : "(max-width: 1024px) 100vw, 40vw"
-        }
-        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-      />
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#080D1A]/85 transition-all duration-300 hover:border-[#7DD3FC]/45 hover:bg-[#0B1224]">
+      <button
+        type="button"
+        onClick={() => onOpen(collection)}
+        className="flex h-full w-full flex-col text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#7DD3FC]"
+      >
+        {/* Uniform 16:10 Cover Photograph */}
+        <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden border-b border-white/10 bg-[#050914]">
+          <Image
+            src={collection.coverImage}
+            alt={collection.coverAlt}
+            fill
+            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
+            className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080D1A] via-[#080D1A]/20 to-transparent" />
 
-      {/* Atmospheric Readability Scrims */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#03050B]/95 via-[#03050B]/50 to-[#03050B]/15 transition-opacity duration-300 group-hover:opacity-90" />
+          {/* Top Metadata Badges */}
+          <div className="absolute top-3.5 right-3.5 left-3.5 z-10 flex items-center justify-between gap-2">
+            <span className="rounded-md border border-white/15 bg-[#03050B]/75 px-2.5 py-1 font-mono text-[11px] tracking-[0.16em] text-[#CBD5E1] tabular-nums backdrop-blur-md">
+              {String(index + 1).padStart(2, "0")}
+            </span>
 
-      {/* Top Metadata Badges */}
-      <div className="absolute top-4 right-4 left-4 z-10 flex items-center justify-between gap-2">
-        <span className="rounded-md border border-white/15 bg-[#03050B]/75 px-2.5 py-1 font-mono text-[11px] tracking-[0.16em] text-[#CBD5E1] tabular-nums backdrop-blur-md">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-
-        <span className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-[#03050B]/75 px-2.5 py-1 font-mono text-[11px] text-[#F4F7FB] tabular-nums backdrop-blur-md">
-          <Images className="h-3.5 w-3.5 text-[#7DD3FC]" aria-hidden="true" />
-          {collection.images.length}{" "}
-          {collection.images.length === 1 ? "photo" : "photos"}
-        </span>
-      </div>
-
-      {/* Bottom Integrated Caption */}
-      <div className="relative z-10 p-5 sm:p-6">
-        {collection.dateOrYear && (
-          <span className="font-mono text-[11px] tracking-[0.18em] text-[#7DD3FC] uppercase">
-            {collection.dateOrYear}
-          </span>
-        )}
-
-        <h3
-          className={`mt-1.5 font-heading font-semibold text-[#F4F7FB] ${
-            featured ? "text-xl sm:text-2xl lg:text-[1.65rem]" : "text-lg sm:text-xl"
-          }`}
-        >
-          {collection.eventName}
-        </h3>
-
-        {collection.description && (
-          <p
-            className={`mt-2 text-sm leading-relaxed text-[#CBD5E1] ${
-              featured ? "max-w-lg" : "line-clamp-2"
-            }`}
-          >
-            {collection.description}
-          </p>
-        )}
-
-        <div className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-medium tracking-[0.15em] text-[#7DD3FC] uppercase transition-colors group-hover:text-white">
-          <span>Open collection</span>
-          <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-[#03050B]/75 px-2.5 py-1 font-mono text-[11px] text-[#F4F7FB] tabular-nums backdrop-blur-md">
+              <Images
+                className="h-3.5 w-3.5 text-[#7DD3FC]"
+                aria-hidden="true"
+              />
+              {collection.images.length}{" "}
+              {collection.images.length === 1 ? "photo" : "photos"}
+            </span>
+          </div>
         </div>
-      </div>
-    </button>
+
+        {/* Consistent Card Body */}
+        <div className="flex flex-1 flex-col p-6">
+          {collection.dateOrYear && (
+            <span className="font-mono text-[11px] tracking-[0.18em] text-[#7DD3FC] uppercase">
+              {collection.dateOrYear}
+            </span>
+          )}
+
+          <h2 className="mt-2 line-clamp-2 min-h-[3.25rem] font-heading text-lg leading-snug font-semibold text-[#F4F7FB] transition-colors group-hover:text-white sm:text-xl">
+            {collection.eventName}
+          </h2>
+
+          {collection.description && (
+            <p className="mt-2.5 line-clamp-3 min-h-[4.25rem] flex-1 text-sm leading-[1.7] text-[#9FB0C8]">
+              {collection.description}
+            </p>
+          )}
+
+          <div className="mt-5 flex items-center justify-between border-t border-white/[0.08] pt-4">
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs font-medium tracking-[0.14em] text-[#7DD3FC] uppercase transition-colors group-hover:text-white">
+              <span>Open collection</span>
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+          </div>
+        </div>
+      </button>
+    </article>
   );
 }
 
-export function GallerySection() {
+export function GalleryShowcase() {
   const [activeCollection, setActiveCollection] =
     useState<GalleryCollection | null>(null);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
@@ -135,57 +123,24 @@ export function GallerySection() {
   };
 
   const currentImage = activeCollection?.images[activeImageIdx];
-  const isCuratedTrio = GALLERY_COLLECTIONS.length === 3;
 
   return (
     <section
-      id="gallery"
-      className="relative z-10 border-t border-white/[0.08] py-24 sm:py-32"
+      aria-label="Event Gallery Collections"
+      className="relative z-10 py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          index="06"
-          label="EVENT GALLERY"
-          title="Moments & Milestones"
-          description="Browse curated collections from our observations, workshops, and community gatherings."
-        />
-
-        {/* Editorial Visual Archive */}
-        <Reveal delay={0.08} className="mt-12">
-          {isCuratedTrio ? (
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <CollectionTile
-                  collection={GALLERY_COLLECTIONS[0]}
-                  index={0}
-                  featured
-                  onOpen={openCollection}
-                />
-              </div>
-
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-                {GALLERY_COLLECTIONS.slice(1).map((collection, idx) => (
-                  <CollectionTile
-                    key={collection.id}
-                    collection={collection}
-                    index={idx + 1}
-                    onOpen={openCollection}
-                  />
-                ))}
-              </div>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {GALLERY_COLLECTIONS.map((collection, idx) => (
-                <CollectionTile
-                  key={collection.id}
-                  collection={collection}
-                  index={idx}
-                  onOpen={openCollection}
-                />
-              ))}
-            </div>
-          )}
+        <Reveal>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {GALLERY_COLLECTIONS.map((collection, idx) => (
+              <CollectionTile
+                key={collection.id}
+                collection={collection}
+                index={idx}
+                onOpen={openCollection}
+              />
+            ))}
+          </div>
         </Reveal>
       </div>
 
@@ -312,7 +267,7 @@ export function GallerySection() {
                       src={img.src}
                       alt={img.alt}
                       fill
-                      className="object-cover"
+                      className="object-cover object-center"
                     />
                   </button>
                 ))}

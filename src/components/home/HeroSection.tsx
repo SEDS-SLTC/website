@@ -26,10 +26,10 @@ export function HeroSection() {
     prefersReducedMotion
       ? {}
       : {
-          initial: { opacity: 0, y: 18 },
+          initial: false as const,
           animate: { opacity: 1, y: 0 },
           transition: {
-            duration: 0.65,
+            duration: 0.5,
             delay,
             ease: [0.22, 1, 0.36, 1] as const,
           },
@@ -39,7 +39,7 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden pt-24 pb-10"
+      className="relative flex min-h-[min(100svh,860px)] flex-col justify-between overflow-hidden pt-24 pb-10 sm:pt-28 lg:min-h-[min(100svh,920px)]"
     >
       {/* Background Earth Horizon Imagery */}
       <div className="pointer-events-none absolute inset-0 z-0">
@@ -90,7 +90,7 @@ export function HeroSection() {
       </div>
 
       {/* Main Editorial Lockup */}
-      <div className="relative z-10 mx-auto my-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto my-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         <div className="max-w-3xl">
           <motion.div {...fadeUp(0.1)} className="mb-6">
             <div className="inline-flex flex-wrap items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase">

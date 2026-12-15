@@ -23,17 +23,19 @@ export interface DivisionMember {
 }
 
 export type DivisionIconName =
-  | "Rocket"
   | "Satellite"
+  | "Bot"
+  | "Plane"
   | "Telescope"
-  | "Cpu"
-  | "Compass"
-  | "Radio"
-  | "Orbit"
+  | "Earth"
+  | "Rocket"
+  | "ReceiptText"
   | "Sparkles";
 
 export interface Division {
   id: string;
+  /** Stable, URL-safe section anchor used on /divisions (e.g. /divisions#rocketry). */
+  slug: string;
   number: string;
   name: string;
   shortIntro: string;
@@ -42,39 +44,11 @@ export interface Division {
   imageAlt: string;
   icon: DivisionIconName;
   members: DivisionMember[];
+  /** Optional row grouping for member cards (e.g. [4, 4, 3]). Defaults to a single centered group. */
+  memberRows?: number[];
 }
 
 const PLACEHOLDER_IMAGE = "/images/team/placeholder-avatar.svg";
-
-const DEFAULT_DIVISION_MEMBERS = (
-  divisionNumber: string
-): DivisionMember[] => [
-  {
-    name: `Division ${divisionNumber} Manager (Placeholder)`,
-    position: "Manager",
-    image: PLACEHOLDER_IMAGE,
-  },
-  {
-    name: `Division ${divisionNumber} Asst. Manager (Placeholder)`,
-    position: "Assistant Manager",
-    image: PLACEHOLDER_IMAGE,
-  },
-  {
-    name: `Division ${divisionNumber} Coordinator (Placeholder)`,
-    position: "Coordinator",
-    image: PLACEHOLDER_IMAGE,
-  },
-  {
-    name: `Division ${divisionNumber} Secretary (Placeholder)`,
-    position: "Secretary",
-    image: PLACEHOLDER_IMAGE,
-  },
-  {
-    name: `Division ${divisionNumber} Project Manager (Placeholder)`,
-    position: "Project Manager",
-    image: PLACEHOLDER_IMAGE,
-  },
-];
 
 // ==========================================
 // SATELLITE AND IT DIVISION
@@ -88,6 +62,12 @@ const SATELLITE_IT_MEMBERS: DivisionMember[] = [
     image: PLACEHOLDER_IMAGE,
   },
   {
+    name: "D.S.Rashmika Kumarathilaka",
+    email: "tec-25-01-0504@sltc.edu.lk",
+    position: "Secretary",
+    image: PLACEHOLDER_IMAGE,
+  },
+  {
     name: "M.B.Y.Rathnayaka",
     email: "tec-25-01-0683@sltc.edu.lk",
     position: "Assistant Manager",
@@ -97,12 +77,6 @@ const SATELLITE_IT_MEMBERS: DivisionMember[] = [
     name: "B.M.Pandula Bandara",
     email: "eng-25-02-0430@sltc.edu.lk",
     position: "Project Manager",
-    image: PLACEHOLDER_IMAGE,
-  },
-  {
-    name: "D.S.Rashmika Kumarathilaka",
-    email: "tec-25-01-0504@sltc.edu.lk",
-    position: "Secretary",
     image: PLACEHOLDER_IMAGE,
   },
   {
@@ -125,6 +99,12 @@ const ROVER_ROBOTICS_MEMBERS: DivisionMember[] = [
     image: PLACEHOLDER_IMAGE,
   },
   {
+    name: "W.M.S.S.Chandrathilaka",
+    email: "cit-25-01-0296@sltc.edu.lk",
+    position: "Secretary",
+    image: PLACEHOLDER_IMAGE,
+  },
+  {
     name: "U.Pasindu Bhanuka",
     email: "eng-26-01-0343@sltc.edu.lk",
     position: "Assistant Manager",
@@ -134,12 +114,6 @@ const ROVER_ROBOTICS_MEMBERS: DivisionMember[] = [
     name: "K.K.Manisha Dinusara",
     email: "cit-25-02-0347@sltc.edu.lk",
     position: "Project Manager",
-    image: PLACEHOLDER_IMAGE,
-  },
-  {
-    name: "W.M.S.S.Chandrathilaka",
-    email: "cit-25-01-0296@sltc.edu.lk",
-    position: "Secretary",
     image: PLACEHOLDER_IMAGE,
   },
   {
@@ -162,6 +136,12 @@ const AERONAUTICAL_MEMBERS: DivisionMember[] = [
     image: PLACEHOLDER_IMAGE,
   },
   {
+    name: "S.D.Bentotage",
+    email: "eng-26-01-0073@sltc.edu.lk",
+    position: "Secretary",
+    image: PLACEHOLDER_IMAGE,
+  },
+  {
     name: "D.R.D.T.B.Dhanasekara",
     email: "eng-26-01-0053@sltc.edu.lk",
     position: "Assistant Manager",
@@ -171,12 +151,6 @@ const AERONAUTICAL_MEMBERS: DivisionMember[] = [
     name: "Chamith Nimsara",
     email: "tec-26-01-0355@sltc.edu.lk",
     position: "Project Manager",
-    image: PLACEHOLDER_IMAGE,
-  },
-  {
-    name: "S.D.Bentotage",
-    email: "eng-26-01-0073@sltc.edu.lk",
-    position: "Secretary",
     image: PLACEHOLDER_IMAGE,
   },
   {
@@ -199,6 +173,12 @@ const OBSERVATION_MEMBERS: DivisionMember[] = [
     image: PLACEHOLDER_IMAGE,
   },
   {
+    name: "Islam Shakira",
+    email: "sci-25-01-0712@sltc.edu.lk",
+    position: "Secretary",
+    image: PLACEHOLDER_IMAGE,
+  },
+  {
     name: "H.Shehan Peiris",
     email: "cit-25-02-0075@sltc.edu.lk",
     position: "Assistant Manager",
@@ -208,12 +188,6 @@ const OBSERVATION_MEMBERS: DivisionMember[] = [
     name: "Shakthi Dinel Jathunarachchi",
     email: "tec-25-01-0757@sltc.edu.lk",
     position: "Project Manager",
-    image: PLACEHOLDER_IMAGE,
-  },
-  {
-    name: "Islam Shakira",
-    email: "sci-25-01-0712@sltc.edu.lk",
-    position: "Secretary",
     image: PLACEHOLDER_IMAGE,
   },
   {
@@ -236,6 +210,12 @@ const BIOMEDICAL_EARTH_SCIENCE_MEMBERS: DivisionMember[] = [
     image: PLACEHOLDER_IMAGE,
   },
   {
+    name: "K.R.Raneesha Priyashantha",
+    email: "sci-25-01-0594@sltc.edu.lk",
+    position: "Secretary",
+    image: PLACEHOLDER_IMAGE,
+  },
+  {
     name: "Sahana Jayamanna",
     email: "sci-26-01-0133@sltc.edu.lk",
     position: "Assistant Manager",
@@ -245,12 +225,6 @@ const BIOMEDICAL_EARTH_SCIENCE_MEMBERS: DivisionMember[] = [
     name: "K.D.B.A.R.Premananda",
     email: "eng-26-01-0337@sltc.edu.lk",
     position: "Project Manager",
-    image: PLACEHOLDER_IMAGE,
-  },
-  {
-    name: "K.R.Raneesha Priyashantha",
-    email: "sci-25-01-0594@sltc.edu.lk",
-    position: "Secretary",
     image: PLACEHOLDER_IMAGE,
   },
   {
@@ -273,6 +247,12 @@ const ROCKETRY_MEMBERS: DivisionMember[] = [
     image: PLACEHOLDER_IMAGE,
   },
   {
+    name: "J.Methvindi Munasinghe",
+    email: "tec-25-01-0078@sltc.edu.lk",
+    position: "Secretary",
+    image: PLACEHOLDER_IMAGE,
+  },
+  {
     name: "Nevith Lasal Warnakulasooriya",
     email: "eng-26-01-0148@sltc.edu.lk",
     position: "Assistant Manager",
@@ -282,12 +262,6 @@ const ROCKETRY_MEMBERS: DivisionMember[] = [
     name: "L.Disura Perera",
     email: "cit-25-01-0745@sltc.edu.lk",
     position: "Project Manager",
-    image: PLACEHOLDER_IMAGE,
-  },
-  {
-    name: "J.Methvindi Munasinghe",
-    email: "tec-25-01-0078@sltc.edu.lk",
-    position: "Secretary",
     image: PLACEHOLDER_IMAGE,
   },
   {
@@ -310,6 +284,12 @@ const FINANCIAL_MANAGEMENT_MEMBERS: DivisionMember[] = [
     image: PLACEHOLDER_IMAGE,
   },
   {
+    name: "W.A.Chathumi Amaya",
+    email: "cit-25-02-0377@sltc.edu.lk",
+    position: "Secretary",
+    image: PLACEHOLDER_IMAGE,
+  },
+  {
     name: "D.M.Pamindu Dissanayaka",
     email: "eng-26-01-0653@sltc.edu.lk",
     position: "Assistant Manager",
@@ -319,12 +299,6 @@ const FINANCIAL_MANAGEMENT_MEMBERS: DivisionMember[] = [
     name: "A.G.Sifras Ahamed",
     email: "cit-25-01-0853@sltc.edu.lk",
     position: "Project Manager",
-    image: PLACEHOLDER_IMAGE,
-  },
-  {
-    name: "W.A.Chathumi Amaya",
-    email: "cit-25-02-0377@sltc.edu.lk",
-    position: "Secretary",
     image: PLACEHOLDER_IMAGE,
   },
   {
@@ -404,6 +378,7 @@ const MAGNETAR_MEMBERS: DivisionMember[] = [
 export const DIVISIONS: Division[] = [
   {
     id: "division-01",
+    slug: "satellite-and-it",
     number: "01",
     name: "Satellite and IT",
     shortIntro:
@@ -417,6 +392,7 @@ export const DIVISIONS: Division[] = [
   },
   {
     id: "division-02",
+    slug: "rover-and-robotics",
     number: "02",
     name: "Rover and Robotics",
     shortIntro:
@@ -425,11 +401,12 @@ export const DIVISIONS: Division[] = [
       "The Rover and Robotics Division explores robotics, autonomous systems, and engineering solutions inspired by planetary exploration. Members work with robotic mechanisms, control systems, sensors, and the technologies needed to develop capable exploration rovers.",
     image: "/images/divisions/division-space.svg",
     imageAlt: "Robotics and planetary rover exploration",
-    icon: "Cpu",
+    icon: "Bot",
     members: ROVER_ROBOTICS_MEMBERS,
   },
   {
     id: "division-03",
+    slug: "aeronautical",
     number: "03",
     name: "Aeronautical",
     shortIntro:
@@ -438,11 +415,12 @@ export const DIVISIONS: Division[] = [
       "The Aeronautical Division focuses on aerodynamics, flight mechanics, aircraft design, and aerospace engineering. Members explore the principles of flight and develop knowledge through research, practical activities, and engineering projects.",
     image: "/images/divisions/division-space.svg",
     imageAlt: "Aeronautical engineering and flight systems",
-    icon: "Rocket",
+    icon: "Plane",
     members: AERONAUTICAL_MEMBERS,
   },
   {
     id: "division-04",
+    slug: "observation",
     number: "04",
     name: "Observation",
     shortIntro:
@@ -456,6 +434,7 @@ export const DIVISIONS: Division[] = [
   },
   {
     id: "division-05",
+    slug: "biomedical-and-earth-science",
     number: "05",
     name: "Biomedical and Earth Science",
     shortIntro:
@@ -464,11 +443,12 @@ export const DIVISIONS: Division[] = [
       "The Biomedical and Earth Science Division explores the relationship between life, human health, and our planet in the context of space exploration. Its areas of interest include space biology, human factors, environmental science, and Earth observation.",
     image: "/images/divisions/division-space.svg",
     imageAlt: "Biomedical and Earth science research",
-    icon: "Compass",
+    icon: "Earth",
     members: BIOMEDICAL_EARTH_SCIENCE_MEMBERS,
   },
   {
     id: "division-06",
+    slug: "rocketry",
     number: "06",
     name: "Rocketry",
     shortIntro:
@@ -482,6 +462,7 @@ export const DIVISIONS: Division[] = [
   },
   {
     id: "division-07",
+    slug: "financial-and-management",
     number: "07",
     name: "Financial and Management",
     shortIntro:
@@ -490,11 +471,12 @@ export const DIVISIONS: Division[] = [
       "The Financial and Management Division supports the effective operation and development of SEDS SLTC. Its responsibilities include financial planning, resource coordination, organizational management, and supporting the successful execution of initiatives and events.",
     image: "/images/divisions/division-space.svg",
     imageAlt: "Financial planning and organizational management",
-    icon: "Radio",
+    icon: "ReceiptText",
     members: FINANCIAL_MANAGEMENT_MEMBERS,
   },
   {
     id: "division-08",
+    slug: "magnetar",
     number: "08",
     name: "Magnetar",
     shortIntro:
@@ -505,5 +487,6 @@ export const DIVISIONS: Division[] = [
     imageAlt: "Magnetar creative and media division",
     icon: "Sparkles",
     members: MAGNETAR_MEMBERS,
+    memberRows: [4, 4, 3],
   },
 ];

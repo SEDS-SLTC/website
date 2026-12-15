@@ -1,6 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Mail } from "lucide-react";
-import { SITE_CONFIG, type SocialLink } from "@/data/site";
+import { SITE_CONFIG, type NavItem, type SocialLink } from "@/data/site";
 
 function LinkedInIcon({ className }: { className?: string }) {
   return (
@@ -66,6 +67,25 @@ const SOCIAL_ICONS: Record<
   Facebook: FacebookIcon,
 };
 
+function FooterNavLink({ item }: { item: NavItem }) {
+  const linkClass =
+    "text-[#9FB0C8] transition-colors hover:text-[#F4F7FB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC]";
+
+  if (item.href.startsWith("#")) {
+    return (
+      <a href={item.href} className={linkClass}>
+        {item.label}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={item.href} className={linkClass}>
+      {item.label}
+    </Link>
+  );
+}
+
 export function Footer() {
   return (
     <footer className="relative z-10 border-t border-white/10 bg-[#02040A]">
@@ -73,8 +93,8 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column with Official SEDS SLTC Logo */}
           <div className="lg:col-span-4">
-            <a
-              href="#hero"
+            <Link
+              href="/"
               aria-label="SEDS SLTC Home"
               className="inline-flex items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7DD3FC]"
             >
@@ -85,7 +105,7 @@ export function Footer() {
                 height={70}
                 className="h-12 w-auto object-contain"
               />
-            </a>
+            </Link>
 
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#9FB0C8]">
               {SITE_CONFIG.brand.footerTagline}
@@ -112,45 +132,35 @@ export function Footer() {
           </div>
 
           {/* Navigate */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 lg:pt-1">
             <h3 className="font-mono text-xs tracking-[0.2em] text-[#F4F7FB] uppercase">
               Navigate
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {SITE_CONFIG.footerNavigate.map((item) => (
                 <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className="text-[#9FB0C8] transition-colors hover:text-[#F4F7FB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC]"
-                  >
-                    {item.label}
-                  </a>
+                  <FooterNavLink item={item} />
                 </li>
               ))}
             </ul>
           </div>
 
           {/* Discover */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 lg:pt-1">
             <h3 className="font-mono text-xs tracking-[0.2em] text-[#F4F7FB] uppercase">
               Discover
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
               {SITE_CONFIG.footerDiscover.map((item) => (
                 <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className="text-[#9FB0C8] transition-colors hover:text-[#F4F7FB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC]"
-                  >
-                    {item.label}
-                  </a>
+                  <FooterNavLink item={item} />
                 </li>
               ))}
             </ul>
           </div>
 
           {/* Ground Control */}
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-4 lg:pt-1">
             <h3 className="font-mono text-xs tracking-[0.2em] text-[#F4F7FB] uppercase">
               Ground Control
             </h3>

@@ -2,8 +2,16 @@ export interface AwardItem {
   id: string;
   title: string;
   description: string;
+  year?: string;
   image: string;
   imageAlt: string;
+}
+
+export interface StargazePhoto {
+  id: string;
+  src: string;
+  alt: string;
+  caption?: string;
 }
 
 export interface FlagshipEvent {
@@ -61,24 +69,21 @@ export const STARGAZE_EVENT: FlagshipEvent = {
   awards: [
     {
       id: "award-01",
-      title: "Award Title",
-      description: "Achievement details will be added soon.",
+      title: "Award Title 01 (Placeholder)",
+      description:
+        "Replace with the official details of the first STARGAZE award and recognition.",
+      year: "Year Placeholder",
       image: "/images/events/stargaze-hero.svg",
-      imageAlt: "Placeholder award image",
+      imageAlt: "Placeholder image for STARGAZE award 01",
     },
     {
       id: "award-02",
-      title: "Award Title",
-      description: "Achievement details will be added soon.",
+      title: "Award Title 02 (Placeholder)",
+      description:
+        "Replace with the official details of the second STARGAZE award and recognition.",
+      year: "Year Placeholder",
       image: "/images/events/stargaze-hero.svg",
-      imageAlt: "Placeholder award image",
-    },
-    {
-      id: "award-03",
-      title: "Award Title",
-      description: "Achievement details will be added soon.",
-      image: "/images/events/stargaze-hero.svg",
-      imageAlt: "Placeholder award image",
+      imageAlt: "Placeholder image for STARGAZE award 02",
     },
   ],
   image: "/images/events/stargaze-hero.svg",
@@ -86,6 +91,51 @@ export const STARGAZE_EVENT: FlagshipEvent = {
   externalUrl: "https://example.com/stargaze-placeholder",
   ctaLabel: "Visit STARGAZE Website",
 };
+
+// ==========================================
+// PAST STARGAZE EVENTS — PHOTO SHOWCASE
+// Replace placeholders with official photographs from previous STARGAZE events.
+// Add or remove entries freely without modifying the marquee component.
+// ==========================================
+
+export const STARGAZE_PAST_PHOTOS: StargazePhoto[] = [
+  {
+    id: "stargaze-photo-01",
+    src: "/images/events/stargaze-hero.svg",
+    alt: "Placeholder photograph 01 from a previous STARGAZE event",
+    caption: "STARGAZE Observation Session (Placeholder)",
+  },
+  {
+    id: "stargaze-photo-02",
+    src: "/images/hero/earth-horizon.svg",
+    alt: "Placeholder photograph 02 from a previous STARGAZE event",
+    caption: "Night Sky Exploration (Placeholder)",
+  },
+  {
+    id: "stargaze-photo-03",
+    src: "/images/about/about-lab.svg",
+    alt: "Placeholder photograph 03 from a previous STARGAZE event",
+    caption: "Workshops & Demonstrations (Placeholder)",
+  },
+  {
+    id: "stargaze-photo-04",
+    src: "/images/projects/project-orbital.svg",
+    alt: "Placeholder photograph 04 from a previous STARGAZE event",
+    caption: "Guest Lectures & Sessions (Placeholder)",
+  },
+  {
+    id: "stargaze-photo-05",
+    src: "/images/divisions/division-space.svg",
+    alt: "Placeholder photograph 05 from a previous STARGAZE event",
+    caption: "Astrophotography Showcase (Placeholder)",
+  },
+  {
+    id: "stargaze-photo-06",
+    src: "/images/events/stargaze-hero.svg",
+    alt: "Placeholder photograph 06 from a previous STARGAZE event",
+    caption: "Community Stargazing Night (Placeholder)",
+  },
+];
 
 // Replace with official event collections, dates, and photographs.
 export const GALLERY_COLLECTIONS: GalleryCollection[] = [

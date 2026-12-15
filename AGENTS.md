@@ -3,7 +3,7 @@
 
 ## Project Overview
 
-This is the official website project for SEDS SLTC (Students for the Exploration and Development of Space — Sri Lanka Technological Campus).
+This is the official website project for SEDS SLTC (Students for the Exploration and Development of Space — Sri Lanka Technology Campus).
 
 The objective is to develop and maintain a premium, cinematic, modern space-exploration website.
 

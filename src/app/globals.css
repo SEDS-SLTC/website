@@ -87,6 +87,27 @@ dialog::backdrop {
   animation: orbital-pulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
+/* Continuous right-to-left photo marquee (pauses smoothly on hover/focus/touch) */
+@keyframes stargaze-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.stargaze-marquee-track {
+  animation: stargaze-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.stargaze-marquee-viewport:hover .stargaze-marquee-track,
+.stargaze-marquee-viewport:focus-within .stargaze-marquee-track,
+.stargaze-marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
 /* Hide horizontal scrollbar on custom rails while preserving accessibility */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -131,5 +152,10 @@ dialog::backdrop {
     animation: none;
     transform: none;
     opacity: 0.7;
+  }
+
+  .stargaze-marquee-track {
+    animation: none;
+    transform: none;
   }
 }

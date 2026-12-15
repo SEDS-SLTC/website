@@ -1,0 +1,150 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, ExternalLink, Sparkles, Star } from "lucide-react";
+import { STARGAZE_EVENT } from "@/data/events";
+import { Reveal } from "@/components/ui/Reveal";
+
+export function StargazeSection() {
+  const event = STARGAZE_EVENT;
+
+  return (
+    <section
+      id="stargaze"
+      className="relative z-10 border-t border-white/[0.08] py-20 sm:py-24 lg:py-28"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Unbroken Section Index (04 / SIGNATURE EVENT) */}
+        <Reveal>
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+            <div className="inline-flex items-center gap-3 font-mono text-xs tracking-[0.22em] uppercase">
+              <span className="tabular-nums text-[#E6B86A]">04</span>
+              <span
+                className="h-px w-7 bg-gradient-to-r from-[#E6B86A]/75 to-transparent"
+                aria-hidden="true"
+              />
+              <span className="text-[#9FB0C8]">SIGNATURE EVENT</span>
+            </div>
+
+            <span className="font-mono text-[11px] tracking-[0.18em] text-[#9FB0C8] uppercase">
+              {event.subtitle}
+            </span>
+          </div>
+        </Reveal>
+
+        {/* Widescreen Astronomical Centerpiece */}
+        <Reveal delay={0.06}>
+          <div className="relative overflow-hidden rounded-3xl border border-white/14 bg-[#070B18] shadow-[0_28px_90px_rgba(0,0,0,0.68)]">
+            {/* Background Night-Sky Artwork */}
+            <div className="pointer-events-none absolute inset-0">
+              <Image
+                src={event.image}
+                alt={event.imageAlt}
+                fill
+                sizes="(max-width: 1280px) 100vw, 1280px"
+                className="object-cover"
+              />
+              {/* Atmospheric Overlays: Deep Night Sky + Restrained Solar Amber Horizon Glow */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#03050B] via-[#050914]/72 to-[#03050B]/35" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#03050B]/92 via-[#050914]/65 to-[#03050B]/50" />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "radial-gradient(48% 58% at 88% 12%, rgba(230, 184, 106, 0.14) 0%, rgba(3, 5, 11, 0) 70%)",
+                }}
+              />
+            </div>
+
+            {/* Subtle Corner Registration Ticks */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-5 left-5 z-10 h-4 w-4 border-t border-l border-white/25"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-5 bottom-5 z-10 h-4 w-4 border-r border-b border-white/25"
+            />
+
+            {/* 2-Zone Editorial Stage */}
+            <div className="relative z-10 grid min-h-[440px] items-end gap-10 p-6 sm:p-10 lg:min-h-[500px] lg:grid-cols-12 lg:items-center lg:p-12">
+              {/* Left: Event Identity & Actions */}
+              <div className="lg:col-span-7">
+                <span className="inline-flex items-center gap-2 rounded-md border border-[#E6B86A]/35 bg-[#E6B86A]/10 px-3 py-1 font-mono text-[11px] tracking-[0.2em] text-[#F6D8A4] uppercase backdrop-blur-md">
+                  <Sparkles
+                    className="h-3.5 w-3.5 text-[#E6B86A]"
+                    aria-hidden="true"
+                  />
+                  {event.label}
+                </span>
+
+                <h2 className="mt-5 font-heading text-4xl font-bold tracking-[0.06em] text-[#F4F7FB] sm:text-6xl lg:text-[4.25rem]">
+                  {event.name}
+                </h2>
+
+                <p className="mt-2 font-mono text-xs tracking-[0.18em] text-[#E6B86A] uppercase">
+                  {event.subtitle}
+                </p>
+
+                <p className="mt-5 max-w-xl text-[15px] leading-[1.75] text-[#CBD5E1] sm:text-base">
+                  {event.description}
+                </p>
+
+                <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                  <Link
+                    href="/stargaze"
+                    className="group inline-flex items-center gap-2.5 rounded-lg bg-[#F4F7FB] px-6 py-3.5 text-sm font-semibold text-[#03050B] transition-all duration-200 hover:bg-[#FDEBC8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6B86A]"
+                  >
+                    <span>Learn More</span>
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </Link>
+
+                  <a
+                    href={event.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-2 rounded-lg border border-white/20 bg-[#080D1A]/65 px-5 py-3.5 text-sm font-semibold text-[#F4F7FB] backdrop-blur-md transition-all duration-200 hover:border-[#E6B86A]/50 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6B86A]"
+                  >
+                    <span>{event.ctaLabel}</span>
+                    <ExternalLink className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                </div>
+              </div>
+
+              {/* Right: Translucent Highlights Telemetry Panel */}
+              {event.highlights.length > 0 && (
+                <div className="rounded-2xl border border-white/12 bg-[#03050B]/68 p-5 backdrop-blur-md sm:p-6 lg:col-span-5">
+                  <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+                    <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-[#E6B86A] uppercase">
+                      <Star className="h-3.5 w-3.5" aria-hidden="true" />
+                      Event Highlights
+                    </span>
+                    <span className="font-mono text-[11px] tracking-wider text-[#9FB0C8] tabular-nums">
+                      01–{String(event.highlights.length).padStart(2, "0")}
+                    </span>
+                  </div>
+
+                  <ul className="mt-4 divide-y divide-white/[0.07]">
+                    {event.highlights.map((highlight, idx) => (
+                      <li
+                        key={highlight}
+                        className="flex items-start gap-3 py-3 first:pt-1 last:pb-0"
+                      >
+                        <span className="mt-0.5 font-mono text-[11px] tabular-nums text-[#E6B86A]/90">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                        <span className="text-sm leading-relaxed text-[#CBD5E1]">
+                          {highlight}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

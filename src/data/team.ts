@@ -1,14 +1,58 @@
 
 export type ExComGroup = "director-board" | "staff";
 
-export interface TeamMember {
+export interface TeamMemberBase {
   id: string;
   name: string;
   position: string;
   image: string;
-  group: ExComGroup;
   email?: string;
 }
+
+export interface TeamMember extends TeamMemberBase {
+  group: ExComGroup;
+}
+
+// ==========================================
+// ADVISORY PANEL
+// Replace placeholders with official advisory panel details and photographs.
+// ==========================================
+
+export const ADVISORY_PANEL: TeamMemberBase[] = [
+  // FIRST ROW (2 MEMBERS)
+  {
+    id: "advisory-01",
+    name: "Placeholder Name 01",
+    position: "Academic Advisor",
+    image: "/images/team/placeholder-avatar.svg",
+  },
+  {
+    id: "advisory-02",
+    name: "Placeholder Name 02",
+    position: "Senior Treasurer",
+    image: "/images/team/placeholder-avatar.svg",
+  },
+
+  // SECOND ROW (3 MEMBERS)
+  {
+    id: "advisory-03",
+    name: "Placeholder Name 03",
+    position: "Placeholder Position 03",
+    image: "/images/team/placeholder-avatar.svg",
+  },
+  {
+    id: "advisory-04",
+    name: "Placeholder Name 04",
+    position: "Placeholder Position 04",
+    image: "/images/team/placeholder-avatar.svg",
+  },
+  {
+    id: "advisory-05",
+    name: "Placeholder Name 05",
+    position: "Placeholder Position 05",
+    image: "/images/team/placeholder-avatar.svg",
+  },
+];
 
 // ==========================================
 // CURRENT EXECUTIVE COMMITTEE
@@ -21,6 +65,22 @@ export const CURRENT_EXCOM: TeamMember[] = [
     name: "Dinush Perera",
     position: "Chairman",
     email: "eng-23-01-0006@sltc.ac.lk",
+    image: "/images/team/placeholder-avatar.svg",
+    group: "director-board",
+  },
+  {
+    id: "excom-04",
+    name: "Sadewmina Prabashwara",
+    position: "Secretary",
+    email: "eng-25-01-0612@sltc.edu.lk",
+    image: "/images/team/placeholder-avatar.svg",
+    group: "director-board",
+  },
+  {
+    id: "excom-08",
+    name: "Vinayu Gunathilake",
+    position: "Secretary",
+    email: "tec-25-01-0051@sltc.edu.lk",
     image: "/images/team/placeholder-avatar.svg",
     group: "director-board",
   },
@@ -41,26 +101,10 @@ export const CURRENT_EXCOM: TeamMember[] = [
     group: "director-board",
   },
   {
-    id: "excom-04",
-    name: "Sadewmina Prabashwara",
-    position: "Secretary",
-    email: "eng-25-01-0612@sltc.edu.lk",
-    image: "/images/team/placeholder-avatar.svg",
-    group: "director-board",
-  },
-  {
     id: "excom-05",
     name: "Kithmini Ranathunga",
     position: "Treasurer",
     email: "cit-24-01-0341@sltc.ac.lk",
-    image: "/images/team/placeholder-avatar.svg",
-    group: "director-board",
-  },
-  {
-    id: "excom-06",
-    name: "Methum Mandinu",
-    position: "Web & Technology Manager",
-    email: "cit-25-01-0351@sltc.edu.lk",
     image: "/images/team/placeholder-avatar.svg",
     group: "director-board",
   },
@@ -72,16 +116,16 @@ export const CURRENT_EXCOM: TeamMember[] = [
     image: "/images/team/placeholder-avatar.svg",
     group: "director-board",
   },
+  {
+    id: "excom-06",
+    name: "Methum Mandinu",
+    position: "Web & Technology Manager",
+    email: "cit-25-01-0351@sltc.edu.lk",
+    image: "/images/team/placeholder-avatar.svg",
+    group: "director-board",
+  },
 
   // STAFF
-  {
-    id: "excom-08",
-    name: "Vinayu Gunathilake",
-    position: "Assistant Secretary",
-    email: "tec-25-01-0051@sltc.edu.lk",
-    image: "/images/team/placeholder-avatar.svg",
-    group: "staff",
-  },
   {
     id: "excom-09",
     name: "Anulka Wijayantha",
