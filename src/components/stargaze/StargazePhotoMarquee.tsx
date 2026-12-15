@@ -25,19 +25,13 @@ function PhotoFrame({
       <div className="relative aspect-[16/10] w-full overflow-hidden">
         <Image
           src={photo.src}
-          alt={isDuplicate ? "" : photo.alt}
+          alt={isDuplicate ? "" : "STARGAZE event photograph"}
           fill
           sizes="(max-width: 640px) 280px, (max-width: 1024px) 340px, 400px"
           className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#03050B]/80 via-transparent to-transparent" />
       </div>
-
-      {photo.caption && (
-        <figcaption className="pointer-events-none absolute right-4 bottom-3.5 left-4 font-mono text-[11px] tracking-[0.14em] text-[#CBD5E1] uppercase">
-          {photo.caption}
-        </figcaption>
-      )}
     </figure>
   );
 }

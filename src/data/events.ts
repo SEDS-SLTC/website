@@ -10,8 +10,6 @@ export interface AwardItem {
 export interface StargazePhoto {
   id: string;
   src: string;
-  alt: string;
-  caption?: string;
 }
 
 export interface FlagshipEvent {
@@ -94,46 +92,104 @@ export const STARGAZE_EVENT: FlagshipEvent = {
 
 // ==========================================
 // PAST STARGAZE EVENTS — PHOTO SHOWCASE
-// Replace placeholders with official photographs from previous STARGAZE events.
-// Add or remove entries freely without modifying the marquee component.
 // ==========================================
 
 export const STARGAZE_PAST_PHOTOS: StargazePhoto[] = [
   {
     id: "stargaze-photo-01",
-    src: "/images/events/stargaze-hero.svg",
-    alt: "Placeholder photograph 01 from a previous STARGAZE event",
-    caption: "STARGAZE Observation Session (Placeholder)",
+    src: "/images/events/stargaze/sg1.jpg",
   },
   {
     id: "stargaze-photo-02",
-    src: "/images/hero/earth-horizon.svg",
-    alt: "Placeholder photograph 02 from a previous STARGAZE event",
-    caption: "Night Sky Exploration (Placeholder)",
+    src: "/images/events/stargaze/sg2.jpg",
   },
   {
     id: "stargaze-photo-03",
-    src: "/images/about/about-lab.svg",
-    alt: "Placeholder photograph 03 from a previous STARGAZE event",
-    caption: "Workshops & Demonstrations (Placeholder)",
+    src: "/images/events/stargaze/sg3.jpg",
   },
   {
     id: "stargaze-photo-04",
-    src: "/images/projects/project-orbital.svg",
-    alt: "Placeholder photograph 04 from a previous STARGAZE event",
-    caption: "Guest Lectures & Sessions (Placeholder)",
+    src: "/images/events/stargaze/sg4.jpg",
   },
   {
     id: "stargaze-photo-05",
-    src: "/images/divisions/division-space.svg",
-    alt: "Placeholder photograph 05 from a previous STARGAZE event",
-    caption: "Astrophotography Showcase (Placeholder)",
+    src: "/images/events/stargaze/sg5.jpg",
   },
   {
     id: "stargaze-photo-06",
-    src: "/images/events/stargaze-hero.svg",
-    alt: "Placeholder photograph 06 from a previous STARGAZE event",
-    caption: "Community Stargazing Night (Placeholder)",
+    src: "/images/events/stargaze/sg6.jpg",
+  },
+  {
+    id: "stargaze-photo-07",
+    src: "/images/events/stargaze/sg7.jpg",
+  },
+  {
+    id: "stargaze-photo-08",
+    src: "/images/events/stargaze/sg8.jpg",
+  },
+  {
+    id: "stargaze-photo-09",
+    src: "/images/events/stargaze/sg9.jpg",
+  },
+  {
+    id: "stargaze-photo-10",
+    src: "/images/events/stargaze/sg10.jpg",
+  },
+  {
+    id: "stargaze-photo-11",
+    src: "/images/events/stargaze/sg11.jpg",
+  },
+  {
+    id: "stargaze-photo-12",
+    src: "/images/events/stargaze/sg12.jpg",
+  },
+  {
+    id: "stargaze-photo-13",
+    src: "/images/events/stargaze/sg13.jpg",
+  },
+  {
+    id: "stargaze-photo-14",
+    src: "/images/events/stargaze/sg14.jpg",
+  },
+  {
+    id: "stargaze-photo-15",
+    src: "/images/events/stargaze/sg15.jpg",
+  },
+  {
+    id: "stargaze-photo-16",
+    src: "/images/events/stargaze/sg16.jpg",
+  },
+  {
+    id: "stargaze-photo-17",
+    src: "/images/events/stargaze/sg17.jpg",
+  },
+  {
+    id: "stargaze-photo-18",
+    src: "/images/events/stargaze/sg18.jpg",
+  },
+  {
+    id: "stargaze-photo-19",
+    src: "/images/events/stargaze/sg19.jpg",
+  },
+  {
+    id: "stargaze-photo-20",
+    src: "/images/events/stargaze/sg20.jpg",
+  },
+  {
+    id: "stargaze-photo-21",
+    src: "/images/events/stargaze/sg21.jpg",
+  },
+  {
+    id: "stargaze-photo-22",
+    src: "/images/events/stargaze/sg22.jpg",
+  },
+  {
+    id: "stargaze-photo-23",
+    src: "/images/events/stargaze/sg23.jpg",
+  },
+  {
+    id: "stargaze-photo-24",
+    src: "/images/events/stargaze/sg24.jpg",
   },
 ];
 
