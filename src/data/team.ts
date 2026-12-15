@@ -5,6 +5,7 @@ export interface TeamMemberBase {
   id: string;
   name: string;
   position: string;
+  subtitle?: string;
   image: string;
   email?: string;
 }
@@ -15,20 +16,19 @@ export interface TeamMember extends TeamMemberBase {
 
 // ==========================================
 // ADVISORY PANEL
-// Replace placeholders with official advisory panel details and photographs.
 // ==========================================
 
 export const ADVISORY_PANEL: TeamMemberBase[] = [
   // FIRST ROW (2 MEMBERS)
   {
     id: "advisory-01",
-    name: "Placeholder Name 01",
+    name: "Mr. Nuwan Attanayake",
     position: "Academic Advisor",
     image: "/images/team/placeholder-avatar.svg",
   },
   {
     id: "advisory-02",
-    name: "Placeholder Name 02",
+    name: "Prof. Lasith Yasakethu",
     position: "Senior Treasurer",
     image: "/images/team/placeholder-avatar.svg",
   },
@@ -36,20 +36,23 @@ export const ADVISORY_PANEL: TeamMemberBase[] = [
   // SECOND ROW (3 MEMBERS)
   {
     id: "advisory-03",
-    name: "Placeholder Name 03",
-    position: "Placeholder Position 03",
+    name: "Vihanga Gimhan",
+    position: "Chairperson",
+    subtitle: "SEDS SLTC 25/26",
     image: "/images/team/placeholder-avatar.svg",
   },
   {
     id: "advisory-04",
-    name: "Placeholder Name 04",
-    position: "Placeholder Position 04",
+    name: "Loshana Kumburegedara",
+    position: "Treasurer",
+    subtitle: "SEDS SLTC 25/26",
     image: "/images/team/placeholder-avatar.svg",
   },
   {
     id: "advisory-05",
-    name: "Placeholder Name 05",
-    position: "Placeholder Position 05",
+    name: "Damiru Dilmith",
+    position: "Ground Station Manager",
+    subtitle: "SEDS SLTC 25/26",
     image: "/images/team/placeholder-avatar.svg",
   },
 ];

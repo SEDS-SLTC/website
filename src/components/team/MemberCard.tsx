@@ -3,6 +3,7 @@ import Image from "next/image";
 export interface MemberCardData {
   name: string;
   position: string;
+  subtitle?: string;
   image: string;
 }
 
@@ -50,6 +51,11 @@ export function MemberCard({
         <p className="mt-1.5 font-mono text-[11px] leading-snug tracking-wider break-words text-[#7DD3FC] uppercase">
           {member.position}
         </p>
+        {member.subtitle && (
+          <p className="mt-1 font-mono text-[10px] leading-snug tracking-[0.14em] break-words text-[#9FB0C8] uppercase">
+            {member.subtitle}
+          </p>
+        )}
       </div>
     </article>
   );

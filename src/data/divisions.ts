@@ -5,6 +5,12 @@ export type DivisionPosition =
   | "Coordinator"
   | "Secretary"
   | "Project Manager"
+  | "Head - AI & Content Creation"
+  | "Assistant Head - AI & Content Creation"
+  | "Head - Astrophotography"
+  | "Assistant Head - Astrophotography"
+  | "Head - Video Editing"
+  | "Assistant Head - Video Editing"
   | "Head - AI and Content Creator"
   | "Assistant Head - Content Creator"
   | "Head - Videography"
@@ -315,58 +321,38 @@ const FINANCIAL_MANAGEMENT_MEMBERS: DivisionMember[] = [
 
 const MAGNETAR_MEMBERS: DivisionMember[] = [
   {
-    name: "AI & Content Creator Head (Placeholder)",
-    position: "Head - AI and Content Creator",
+    name: "Chamantha Abenayaka",
+    position: "Head - AI & Content Creation",
     image: PLACEHOLDER_IMAGE,
   },
   {
-    name: "Content Creator Assistant Head (Placeholder)",
-    position: "Assistant Head - Content Creator",
+    name: "Kavishka Dulanjana",
+    position: "Assistant Head - AI & Content Creation",
     image: PLACEHOLDER_IMAGE,
   },
   {
-    name: "Videography Head (Placeholder)",
-    position: "Head - Videography",
+    name: "Cheshan Ranaweera",
+    position: "Head - Astrophotography",
     image: PLACEHOLDER_IMAGE,
   },
   {
-    name: "Videography Assistant Head (Placeholder)",
-    position: "Assistant Head - Videography",
+    name: "Sahan sathsara",
+    position: "Assistant Head - Astrophotography",
     image: PLACEHOLDER_IMAGE,
   },
   {
-    name: "Photography Head (Placeholder)",
-    position: "Head - Photography",
+    name: "L.S.S. Fernando",
+    position: "Assistant Head - Astrophotography",
     image: PLACEHOLDER_IMAGE,
   },
   {
-    name: "Photography Assistant Head (Placeholder)",
-    position: "Assistant Head - Photography",
+    name: "Mohamed Arshad",
+    position: "Head - Video Editing",
     image: PLACEHOLDER_IMAGE,
   },
   {
-    name: "Graphic Design Head (Placeholder)",
-    position: "Head - Graphic Design",
-    image: PLACEHOLDER_IMAGE,
-  },
-  {
-    name: "Graphic Design Assistant Head (Placeholder)",
-    position: "Assistant Head - Graphic Design",
-    image: PLACEHOLDER_IMAGE,
-  },
-  {
-    name: "Magnetar Member 01 (Placeholder)",
-    position: "Member",
-    image: PLACEHOLDER_IMAGE,
-  },
-  {
-    name: "Magnetar Member 02 (Placeholder)",
-    position: "Member",
-    image: PLACEHOLDER_IMAGE,
-  },
-  {
-    name: "Magnetar Member 03 (Placeholder)",
-    position: "Member",
+    name: "R.D.H.M Rajapaksha",
+    position: "Assistant Head - Video Editing",
     image: PLACEHOLDER_IMAGE,
   },
 ];
@@ -487,6 +473,6 @@ export const DIVISIONS: Division[] = [
     imageAlt: "Magnetar creative and media division",
     icon: "Sparkles",
     members: MAGNETAR_MEMBERS,
-    memberRows: [4, 4, 3],
+    memberRows: [4, 3],
   },
 ];
