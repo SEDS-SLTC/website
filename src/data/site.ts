@@ -89,7 +89,7 @@ export const SITE_CONFIG = {
     ctaLabel: "Join SEDS",
 
     // Replace with official registration / membership form URL
-    registrationUrl: "https://example.com/join-seds-sltc-placeholder",
+    registrationUrl: "mailto:seds@sltc.ac.lk",
   },
 
   groundStationBooking: {

@@ -30,7 +30,6 @@ export const PROJECTS: ProjectItem[] = [
     status: "Ongoing",
     image: "/images/projects/project-orbital.svg",
     imageAlt: "Placeholder visual for Project 01",
-    href: "https://example.com/project-01-placeholder",
   },
   {
     id: "project-placeholder-02",
@@ -41,7 +40,6 @@ export const PROJECTS: ProjectItem[] = [
     status: "Ongoing",
     image: "/images/about/about-lab.svg",
     imageAlt: "Placeholder visual for Project 02",
-    href: "https://example.com/project-02-placeholder",
   },
   {
     id: "project-placeholder-03",
@@ -52,7 +50,6 @@ export const PROJECTS: ProjectItem[] = [
     status: "Ongoing",
     image: "/images/divisions/division-space.svg",
     imageAlt: "Placeholder visual for Project 03",
-    href: "https://example.com/project-03-placeholder",
   },
   {
     id: "project-placeholder-04",
@@ -63,7 +60,6 @@ export const PROJECTS: ProjectItem[] = [
     status: "Coming Soon",
     image: "/images/projects/project-orbital.svg",
     imageAlt: "Placeholder visual for Upcoming Mission 01",
-    href: "https://example.com/upcoming-01-placeholder",
   },
   {
     id: "project-placeholder-05",

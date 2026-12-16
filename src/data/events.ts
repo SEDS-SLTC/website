@@ -86,7 +86,7 @@ export const STARGAZE_EVENT: FlagshipEvent = {
   ],
   image: "/images/events/stargaze-hero.svg",
   imageAlt: "Telescopes and stargazers beneath a clear night sky",
-  externalUrl: "https://example.com/stargaze-placeholder",
+  externalUrl: "",
   ctaLabel: "Visit STARGAZE Website",
 };
 
