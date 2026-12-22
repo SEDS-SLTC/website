@@ -67,11 +67,11 @@ export function ComingSoonView() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="relative z-10 mx-auto flex min-h-0 w-full max-w-[1440px] flex-1 flex-col items-center justify-center px-5 py-2 text-center outline-none sm:px-8 sm:py-6 lg:px-10 lg:py-0"
+        className="relative z-10 mx-auto flex min-h-0 w-full max-w-[1440px] flex-1 flex-col items-center justify-center px-5 py-3 text-center outline-none sm:px-8 sm:py-6 lg:px-10 lg:py-0"
       >
         <h1
           aria-label={hero.headline}
-          className="max-w-full font-pixel-display text-[clamp(1.75rem,8.4vw,2.45rem)] leading-[1.04] font-normal tracking-[0.04em] sm:text-[clamp(2.85rem,6.8vw,4rem)] lg:text-[clamp(3.1rem,5.2vw,4.75rem)]"
+          className="max-w-full font-pixel-display text-[clamp(1.85rem,8.6vw,2.45rem)] leading-[1.04] font-normal tracking-[0.04em] sm:text-[clamp(2.85rem,6.8vw,4rem)] lg:text-[clamp(3.1rem,5.2vw,4.75rem)]"
         >
           <span aria-hidden="true">
             {words.map((word, wordIdx) => {
@@ -119,14 +119,14 @@ export function ComingSoonView() {
         </h1>
 
         <p
-          className="boot-fade-up motion-reduce:animate-none mx-auto mt-2.5 max-w-[32ch] text-center font-sans text-[13px] leading-[1.45] opacity-75 transition-colors duration-300 sm:mt-4 sm:max-w-[46ch] sm:text-[15px] sm:leading-[1.6] md:text-[16px]"
+          className="boot-fade-up motion-reduce:animate-none mx-auto mt-3 max-w-[32ch] text-center font-sans text-[13.5px] leading-[1.5] opacity-75 transition-colors duration-300 sm:mt-4 sm:max-w-[46ch] sm:text-[15px] sm:leading-[1.6] md:text-[16px]"
           style={{ animationDelay: "340ms" }}
         >
           {hero.subtitle}
         </p>
 
         <div
-          className="boot-fade-up motion-reduce:animate-none mt-4 w-full sm:mt-8"
+          className="boot-fade-up motion-reduce:animate-none mt-5 w-full sm:mt-8"
           style={{ animationDelay: "420ms" }}
         >
           <NotifyForm theme={theme} />
@@ -144,11 +144,11 @@ export function ComingSoonView() {
         />
 
         <div
-          className="boot-fade-up motion-reduce:animate-none mx-auto flex w-full max-w-[1440px] flex-col items-center gap-2 px-5 pt-2 pb-3 sm:px-8 sm:pt-3 sm:pb-5 md:grid md:grid-cols-3 md:items-center md:gap-3 md:px-8 md:py-4 lg:px-10"
+          className="boot-fade-up motion-reduce:animate-none mx-auto flex w-full max-w-[1440px] flex-col items-center px-5 pt-3.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-8 sm:pt-3 sm:pb-5 md:grid md:grid-cols-3 md:items-center md:gap-3 md:px-8 md:py-4 lg:px-10"
           style={{ animationDelay: "480ms" }}
         >
           <div
-            className={`order-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center font-mono text-[9px] tracking-[0.12em] uppercase opacity-70 transition-colors duration-300 md:order-1 md:justify-start md:text-left md:text-[10px] md:tracking-[0.14em] md:opacity-100 ${
+            className={`order-3 mt-3.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center font-mono text-[9px] tracking-[0.12em] uppercase opacity-70 transition-colors duration-300 md:order-1 md:mt-0 md:justify-start md:text-left md:text-[10px] md:tracking-[0.14em] md:opacity-100 ${
               isDark ? "text-[#8A8F98]" : "text-[#52525B]"
             }`}
           >

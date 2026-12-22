@@ -98,7 +98,7 @@ export function NotifyForm({ theme }: { theme: ComingSoonTheme }) {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className={`flex flex-col gap-2 rounded-2xl border p-2.5 backdrop-blur-md transition-colors duration-300 sm:h-[54px] sm:flex-row sm:items-center sm:gap-2 sm:rounded-full sm:p-1.5 ${
+        className={`flex flex-col gap-2.5 rounded-2xl border p-2.5 backdrop-blur-md transition-colors duration-300 sm:h-[54px] sm:flex-row sm:items-center sm:gap-2 sm:rounded-full sm:p-1.5 ${
           isDark
             ? "border-[#F4F4F5]/[0.12] bg-[#09090B]/75"
             : "border-[#18181B]/[0.12] bg-[#F2F2F0]/85"
@@ -177,7 +177,7 @@ export function NotifyForm({ theme }: { theme: ComingSoonTheme }) {
         id="waitlist-status"
         role="status"
         aria-live="polite"
-        className="mt-1.5 min-h-[1rem] text-center sm:mt-3 sm:min-h-[1.25rem]"
+        className="mt-2 min-h-[1rem] text-center sm:mt-3 sm:min-h-[1.25rem]"
       >
         {statusMessage && (
           <p

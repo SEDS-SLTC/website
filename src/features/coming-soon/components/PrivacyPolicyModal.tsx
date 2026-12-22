@@ -162,35 +162,31 @@ export function PrivacyPolicyModal({
             </div>
 
             {/* Scrollable body */}
-            <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6">
-              <p
-                className={`font-sans text-[13.5px] leading-[1.65] ${
-                  isDark ? "text-[#D4D4D8]" : "text-[#3F3F46]"
-                }`}
-              >
-                {privacy.intro}
-              </p>
-
-              <div className="space-y-4">
-                {privacy.sections.map((section) => (
-                  <section key={section.heading}>
-                    <h3
-                      className={`font-mono text-[10px] font-medium tracking-[0.12em] uppercase ${
-                        isDark ? "text-[#F5F2EB]" : "text-[#111113]"
-                      }`}
-                    >
-                      {section.heading}
-                    </h3>
-                    <p
-                      className={`mt-1.5 font-sans text-[13.5px] leading-[1.6] ${
-                        isDark ? "text-[#A1A1AA]" : "text-[#52525B]"
-                      }`}
-                    >
-                      {renderSectionBody(section.body)}
-                    </p>
-                  </section>
-                ))}
-              </div>
+            <div
+              className={`privacy-modal-scroll min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6 ${
+                isDark
+                  ? "privacy-modal-scroll-dark"
+                  : "privacy-modal-scroll-light"
+              }`}
+            >
+              {privacy.sections.map((section) => (
+                <section key={section.heading}>
+                  <h3
+                    className={`font-mono text-[10px] font-medium tracking-[0.12em] uppercase ${
+                      isDark ? "text-[#F5F2EB]" : "text-[#111113]"
+                    }`}
+                  >
+                    {section.heading}
+                  </h3>
+                  <p
+                    className={`mt-1.5 font-sans text-[13.5px] leading-[1.6] ${
+                      isDark ? "text-[#A1A1AA]" : "text-[#52525B]"
+                    }`}
+                  >
+                    {renderSectionBody(section.body)}
+                  </p>
+                </section>
+              ))}
             </div>
 
             {/* Footer */}
@@ -199,13 +195,30 @@ export function PrivacyPolicyModal({
                 isDark ? "border-[#F4F4F5]/[0.1]" : "border-[#18181B]/[0.1]"
               }`}
             >
-              <p
-                className={`font-mono text-[9.5px] tracking-[0.12em] uppercase ${
+              <div
+                className={`flex flex-col gap-1 font-mono text-[9.5px] tracking-[0.12em] sm:flex-row sm:items-center sm:gap-2.5 ${
                   isDark ? "text-[#8A8F98]" : "text-[#52525B]"
                 }`}
               >
-                Last updated: {privacy.lastUpdated}
-              </p>
+                <span className="uppercase">
+                  Last updated: {privacy.lastUpdated}
+                </span>
+                <span aria-hidden="true" className="hidden opacity-45 sm:inline">
+                  ·
+                </span>
+                <a
+                  href={privacy.developerCredit.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`normal-case tracking-[0.04em] underline-offset-4 transition-colors duration-200 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                    isDark
+                      ? "text-[#8A8F98] hover:text-[#F5F2EB] focus-visible:outline-[#F5F2EB]"
+                      : "text-[#52525B] hover:text-[#111113] focus-visible:outline-[#111113]"
+                  }`}
+                >
+                  {privacy.developerCredit.label}
+                </a>
+              </div>
 
               <button
                 type="button"

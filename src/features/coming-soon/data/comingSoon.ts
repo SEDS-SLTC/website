@@ -83,26 +83,36 @@ export const COMING_SOON_CONTENT = {
     triggerLabel: "Privacy Policy",
     eyebrow: "LEGAL // DATA PRIVACY",
     title: "Privacy Policy",
-    intro:
-      "SEDS SLTC is committed to safeguarding your personal data in accordance with Sri Lanka's Personal Data Protection Act, No. 9 of 2022 (PDPA) and standard global privacy practices.",
     contactEmail: "seds@sltc.ac.lk",
     lastUpdated: "December 2026",
+    developerCredit: {
+      label: "dev @m3thum.09",
+      href: "https://www.linkedin.com/in/methummandinu",
+    },
     sections: [
       {
-        heading: "What we collect",
-        body: "Your email address when you voluntarily submit it through the SEDS SLTC launch waitlist form.",
+        heading: "Overview",
+        body: "SEDS SLTC is committed to protecting subscriber privacy in accordance with Sri Lanka's Personal Data Protection Act, No. 9 of 2022 (PDPA) and standard global privacy practices. This policy applies strictly to our launch waitlist page and will be updated prior to the full SEDS SLTC platform launch.",
       },
       {
-        heading: "How we use it",
-        body: "Strictly to notify you about the official launch of the SEDS SLTC website and related launch updates. We never sell, rent, or share your email address with third-party marketers.",
+        heading: "Data We Collect",
+        body: "We collect only the email address you voluntarily submit through the launch waitlist form. This page does not use tracking cookies, advertising pixels, or collect unnecessary personal fields.",
       },
       {
-        heading: "Storage & Security",
-        body: "Your email address is stored securely using encrypted cloud infrastructure (Supabase) with restricted server-side access controls.",
+        heading: "Purpose of Collection",
+        body: "Your email address is used strictly to send a launch notification and essential launch-related updates for the official SEDS SLTC website. We never sell, rent, or trade your email address with third parties.",
       },
       {
-        heading: "Your Rights & Removal",
-        body: "You may request access to, correction of, or permanent deletion of your email address at any time by emailing seds@sltc.ac.lk or contacting us via our official channels.",
+        heading: "Storage, Security & Retention",
+        body: "Waitlist emails are stored securely in encrypted cloud infrastructure (Supabase) with restricted server-side access controls (service_role access only via our Next.js API route; public read access disabled). Records are retained only until launch communications conclude or until you request removal.",
+      },
+      {
+        heading: "Your Rights & Data Removal",
+        body: "You may request access to, correction of, or permanent deletion of your email address at any time by emailing seds@sltc.ac.lk or contacting SEDS SLTC through our official channels.",
+      },
+      {
+        heading: "Policy Updates",
+        body: "Effective December 2026. This policy will be revised before the full SEDS SLTC website launches to reflect any additional features or data practices.",
       },
     ],
   },

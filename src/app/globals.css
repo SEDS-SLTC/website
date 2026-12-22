@@ -49,11 +49,9 @@ body {
   height: 100dvh;
   overflow: hidden;
   overscroll-behavior-y: none;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-@media (max-height: 559px) {
+@media (max-height: 539px) {
   .coming-soon-viewport {
     height: auto;
     min-height: 100dvh;
@@ -438,6 +436,49 @@ dialog::backdrop {
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(147, 197, 253, 0.5);
+}
+
+/* Theme-matched thin scrollbar scoped strictly to the Privacy Policy modal */
+.privacy-modal-scroll {
+  scrollbar-width: thin;
+}
+
+.privacy-modal-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.privacy-modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.privacy-modal-scroll::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: none;
+}
+
+.privacy-modal-scroll-dark {
+  scrollbar-color: rgba(244, 244, 245, 0.2) transparent;
+}
+
+.privacy-modal-scroll-dark::-webkit-scrollbar-thumb {
+  background: rgba(244, 244, 245, 0.2);
+}
+
+.privacy-modal-scroll-dark::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 244, 245, 0.35);
+}
+
+.privacy-modal-scroll-light {
+  scrollbar-color: rgba(24, 24, 27, 0.18) transparent;
+}
+
+.privacy-modal-scroll-light::-webkit-scrollbar-thumb {
+  background: rgba(24, 24, 27, 0.18);
+}
+
+.privacy-modal-scroll-light::-webkit-scrollbar-thumb:hover {
+  background: rgba(24, 24, 27, 0.32);
 }
 
 @media (prefers-reduced-motion: reduce) {

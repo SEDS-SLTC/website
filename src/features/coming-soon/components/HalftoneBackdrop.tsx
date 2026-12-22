@@ -485,10 +485,10 @@ export function HalftoneBackdrop({ theme }: { theme: ComingSoonTheme }) {
 
       {/* Art-directed SLTC Padukka dish watermark — mobile */}
       <div
-        className="pointer-events-none absolute bottom-[4%] left-1/2 z-[1] w-[115vw] max-w-[480px] -translate-x-1/2 select-none sm:hidden"
+        className="pointer-events-none absolute bottom-[-10%] left-1/2 z-[1] w-[144vw] max-w-[600px] -translate-x-1/2 select-none sm:hidden"
         style={{
-          maskImage: "radial-gradient(circle at 50% 52%, black 35%, transparent 80%)",
-          WebkitMaskImage: "radial-gradient(circle at 50% 52%, black 35%, transparent 80%)",
+          maskImage: "radial-gradient(circle at 50% 58%, black 38%, transparent 82%)",
+          WebkitMaskImage: "radial-gradient(circle at 50% 58%, black 38%, transparent 82%)",
         }}
       >
         <Image
@@ -496,7 +496,7 @@ export function HalftoneBackdrop({ theme }: { theme: ComingSoonTheme }) {
           alt=""
           width={1200}
           height={1200}
-          sizes="(max-width: 639px) 115vw, 480px"
+          sizes="(max-width: 639px) 144vw, 600px"
           aria-hidden="true"
           priority={false}
           className={`dish-breathe motion-reduce:animate-none h-auto w-full transition-[opacity,filter] duration-300 ${

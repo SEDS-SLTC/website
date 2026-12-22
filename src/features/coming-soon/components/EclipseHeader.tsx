@@ -11,9 +11,9 @@ export function EclipseHeader({ theme }: { theme: ComingSoonTheme }) {
 
   return (
     <header className="relative z-20 w-full">
-      <div className="mx-auto flex w-full max-w-[1440px] flex-col px-5 pt-2.5 pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-8 sm:py-4 lg:px-10">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-8 sm:py-4 lg:px-10">
         {/* Brand lockup */}
-        <div className="flex min-w-0 items-center gap-3 pb-2 sm:gap-4 sm:pb-0">
+        <div className="flex min-w-0 items-center gap-3 pb-3 sm:gap-4 sm:pb-0">
           <div
             className="logo-settle motion-reduce:animate-none relative shrink-0"
             style={{ animationDelay: "80ms" }}
@@ -27,7 +27,7 @@ export function EclipseHeader({ theme }: { theme: ComingSoonTheme }) {
               priority
               loading="eager"
               decoding="async"
-              className={`block h-7 w-auto object-contain transition-[filter] duration-300 motion-reduce:transition-none sm:h-10 ${blendClass}`}
+              className={`block h-8 w-auto object-contain transition-[filter] duration-300 motion-reduce:transition-none sm:h-10 ${blendClass}`}
             />
 
             {/* Silhouette-masked diagonal luminance glint over base mark */}
@@ -71,7 +71,7 @@ export function EclipseHeader({ theme }: { theme: ComingSoonTheme }) {
 
         {/* Status & ground station telemetry */}
         <div
-          className={`boot-fade-up motion-reduce:animate-none flex items-center justify-between gap-3 border-t py-1.5 sm:justify-end sm:gap-6 sm:border-t-0 sm:py-0 ${
+          className={`boot-fade-up motion-reduce:animate-none flex items-center justify-between gap-3 border-t py-2.5 sm:justify-end sm:gap-6 sm:border-t-0 sm:py-0 ${
             isDark ? "border-[#F4F4F5]/[0.08]" : "border-[#18181B]/[0.08]"
           }`}
           style={{ animationDelay: "140ms" }}
