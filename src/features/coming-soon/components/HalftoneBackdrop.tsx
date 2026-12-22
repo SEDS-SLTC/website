@@ -485,10 +485,10 @@ export function HalftoneBackdrop({ theme }: { theme: ComingSoonTheme }) {
 
       {/* Art-directed SLTC Padukka dish watermark — portrait tablet */}
       <div
-        className="dish-layer-tablet-portrait pointer-events-none absolute bottom-[-2%] left-1/2 z-[1] w-[min(92vw,72dvh)] max-w-[980px] -translate-x-1/2 select-none"
+        className="dish-layer-tablet-portrait pointer-events-none absolute bottom-[-4%] left-1/2 z-[1] w-[min(125vw,84dvh)] max-w-[1280px] -translate-x-1/2 select-none"
         style={{
-          maskImage: "radial-gradient(ellipse 68% 68% at 50% 56%, black 48%, transparent 88%)",
-          WebkitMaskImage: "radial-gradient(ellipse 68% 68% at 50% 56%, black 48%, transparent 88%)",
+          maskImage: "radial-gradient(ellipse 74% 74% at 50% 58%, black 52%, transparent 90%)",
+          WebkitMaskImage: "radial-gradient(ellipse 74% 74% at 50% 58%, black 52%, transparent 90%)",
         }}
       >
         <Image
@@ -496,13 +496,13 @@ export function HalftoneBackdrop({ theme }: { theme: ComingSoonTheme }) {
           alt=""
           width={1200}
           height={1200}
-          sizes="(max-width: 1080px) 92vw, 980px"
+          sizes="(max-width: 1080px) 125vw, 1280px"
           aria-hidden="true"
           priority={false}
           className={`dish-breathe motion-reduce:animate-none h-auto w-full transition-[opacity,filter] duration-300 ${
             isDark
-              ? "opacity-[0.18] mix-blend-screen"
-              : "invert opacity-[0.14] mix-blend-multiply"
+              ? "opacity-[0.16] mix-blend-screen"
+              : "invert opacity-[0.12] mix-blend-multiply"
           }`}
         />
       </div>
