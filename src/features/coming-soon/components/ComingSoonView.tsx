@@ -134,15 +134,6 @@ export function ComingSoonView() {
       </main>
 
       <footer className="relative z-20 w-full">
-        {/* Animated hairline top divider */}
-        <span
-          aria-hidden="true"
-          className={`boot-line-draw motion-reduce:animate-none pointer-events-none absolute inset-x-0 top-0 h-px transition-colors duration-300 ${
-            isDark ? "bg-[#F4F4F5]/[0.08]" : "bg-[#18181B]/[0.08]"
-          }`}
-          style={{ animationDelay: "140ms" }}
-        />
-
         <div
           className="boot-fade-up motion-reduce:animate-none mx-auto flex w-full max-w-[1440px] flex-col items-center px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-8 sm:pt-3 sm:pb-5 md:grid md:grid-cols-3 md:items-center md:gap-3 md:px-8 md:py-4 lg:px-10"
           style={{ animationDelay: "480ms" }}
