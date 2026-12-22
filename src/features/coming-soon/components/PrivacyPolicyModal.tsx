@@ -121,7 +121,7 @@ export function PrivacyPolicyModal({
               duration: prefersReducedMotion ? 0.12 : 0.28,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className={`flex max-h-[min(82dvh,640px)] w-full max-w-[540px] flex-col overflow-hidden rounded-2xl border shadow-2xl ${
+            className={`flex max-h-[85dvh] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border shadow-2xl sm:max-h-[82dvh] sm:w-full sm:max-w-xl md:max-w-2xl ${
               isDark
                 ? "border-[#F4F4F5]/[0.14] bg-[#0D0D10]/95 text-[#F5F2EB]"
                 : "border-[#18181B]/[0.14] bg-[#F7F7F5]/95 text-[#111113]"
@@ -129,13 +129,13 @@ export function PrivacyPolicyModal({
           >
             {/* Header */}
             <div
-              className={`flex shrink-0 items-start justify-between gap-4 border-b px-5 py-4 sm:px-6 ${
+              className={`flex shrink-0 items-start justify-between gap-4 border-b px-5 py-4 sm:px-8 sm:py-6 ${
                 isDark ? "border-[#F4F4F5]/[0.1]" : "border-[#18181B]/[0.1]"
               }`}
             >
               <div>
                 <p
-                  className={`font-mono text-[9.5px] tracking-[0.14em] uppercase ${
+                  className={`font-mono text-[9.5px] tracking-[0.14em] uppercase sm:text-[10.5px] ${
                     isDark ? "text-[#8A8F98]" : "text-[#52525B]"
                   }`}
                 >
@@ -143,7 +143,7 @@ export function PrivacyPolicyModal({
                 </p>
                 <h2
                   id="privacy-policy-title"
-                  className="mt-1.5 font-pixel-display text-[1.1rem] leading-tight font-normal tracking-[0.04em] sm:text-[1.25rem]"
+                  className="mt-1.5 font-pixel-display text-[1.1rem] leading-tight font-normal tracking-[0.04em] sm:text-[1.35rem]"
                 >
                   {privacy.title}
                 </h2>
@@ -166,7 +166,7 @@ export function PrivacyPolicyModal({
 
             {/* Scrollable body */}
             <div
-              className={`privacy-modal-scroll min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6 ${
+              className={`privacy-modal-scroll min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 py-5 sm:space-y-6 sm:p-8 ${
                 isDark
                   ? "privacy-modal-scroll-dark"
                   : "privacy-modal-scroll-light"
@@ -175,14 +175,14 @@ export function PrivacyPolicyModal({
               {privacy.sections.map((section) => (
                 <section key={section.heading}>
                   <h3
-                    className={`font-mono text-[10px] font-medium tracking-[0.12em] uppercase ${
+                    className={`font-mono text-[10px] font-medium tracking-[0.12em] uppercase sm:text-[11px] ${
                       isDark ? "text-[#F5F2EB]" : "text-[#111113]"
                     }`}
                   >
                     {section.heading}
                   </h3>
                   <p
-                    className={`mt-1.5 font-sans text-[13.5px] leading-[1.6] ${
+                    className={`mt-1.5 font-sans text-sm leading-relaxed sm:mt-2 sm:text-[15px] ${
                       isDark ? "text-[#A1A1AA]" : "text-[#52525B]"
                     }`}
                   >
@@ -190,7 +190,7 @@ export function PrivacyPolicyModal({
                   </p>
                   {section.items && (
                     <ul
-                      className={`mt-2.5 space-y-2 border-l pl-3.5 font-sans text-[13px] leading-[1.55] ${
+                      className={`mt-2.5 space-y-2 border-l pl-3.5 font-sans text-[13.5px] leading-relaxed sm:mt-3 sm:space-y-2.5 sm:pl-4 sm:text-[14.5px] ${
                         isDark
                           ? "border-[#F4F4F5]/[0.14] text-[#A1A1AA]"
                           : "border-[#18181B]/[0.14] text-[#52525B]"
@@ -212,7 +212,7 @@ export function PrivacyPolicyModal({
                   )}
                   {section.footnote && (
                     <p
-                      className={`mt-2.5 font-sans text-[12.5px] leading-[1.55] ${
+                      className={`mt-2.5 font-sans text-[13px] leading-relaxed sm:mt-3 sm:text-[14px] ${
                         isDark ? "text-[#8A8F98]" : "text-[#52525B]"
                       }`}
                     >
@@ -225,7 +225,7 @@ export function PrivacyPolicyModal({
 
             {/* Footer metadata row */}
             <div
-              className={`flex shrink-0 flex-col gap-1.5 border-t px-5 py-3.5 font-mono text-[9.5px] tracking-[0.12em] sm:flex-row sm:items-center sm:justify-between sm:px-6 ${
+              className={`flex shrink-0 flex-col gap-1.5 border-t px-5 py-3.5 font-mono text-[9.5px] tracking-[0.12em] sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-4 sm:text-[10.5px] ${
                 isDark
                   ? "border-[#F4F4F5]/[0.1] text-[#8A8F98]"
                   : "border-[#18181B]/[0.1] text-[#52525B]"
