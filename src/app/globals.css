@@ -43,6 +43,26 @@ body {
   overflow-x: clip;
 }
 
+/* Mobile Safari / desktop single-screen coming-soon viewport with tiny-screen fallback */
+.coming-soon-viewport {
+  min-height: 100dvh;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior-y: none;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (max-height: 559px) {
+  .coming-soon-viewport {
+    height: auto;
+    min-height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: auto;
+  }
+}
+
 @layer base {
   h1,
   h2,

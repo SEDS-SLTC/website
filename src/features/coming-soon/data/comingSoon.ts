@@ -79,4 +79,31 @@ export const COMING_SOON_CONTENT = {
     est: "EST. 2020 // PADUKKA, SRI LANKA",
     socials,
   },
+  privacy: {
+    triggerLabel: "Privacy Policy",
+    eyebrow: "LEGAL // DATA PRIVACY",
+    title: "Privacy Policy",
+    intro:
+      "SEDS SLTC is committed to safeguarding your personal data in accordance with Sri Lanka's Personal Data Protection Act, No. 9 of 2022 (PDPA) and standard global privacy practices.",
+    contactEmail: "seds@sltc.ac.lk",
+    lastUpdated: "December 2026",
+    sections: [
+      {
+        heading: "What we collect",
+        body: "Your email address when you voluntarily submit it through the SEDS SLTC launch waitlist form.",
+      },
+      {
+        heading: "How we use it",
+        body: "Strictly to notify you about the official launch of the SEDS SLTC website and related launch updates. We never sell, rent, or share your email address with third-party marketers.",
+      },
+      {
+        heading: "Storage & Security",
+        body: "Your email address is stored securely using encrypted cloud infrastructure (Supabase) with restricted server-side access controls.",
+      },
+      {
+        heading: "Your Rights & Removal",
+        body: "You may request access to, correction of, or permanent deletion of your email address at any time by emailing seds@sltc.ac.lk or contacting us via our official channels.",
+      },
+    ],
+  },
 } as const;

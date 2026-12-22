@@ -58,7 +58,7 @@ export function SocialIconLinks({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={social.ariaLabel}
-          className={`flex h-10 w-10 items-center justify-center rounded-full border transition-[color,border-color,background-color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 md:h-8 md:w-8 ${
+          className={`flex h-9 w-9 items-center justify-center rounded-full border transition-[color,border-color,background-color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 md:h-8 md:w-8 ${
             isDark
               ? "border-[#F4F4F5]/[0.1] bg-[#09090B]/60 text-[#8A8F98] hover:border-[#F4F4F5]/30 hover:bg-[#F4F4F5]/[0.06] hover:text-[#F5F2EB] focus-visible:outline-[#F5F2EB]"
               : "border-[#18181B]/[0.1] bg-[#F2F2F0]/60 text-[#52525B] hover:border-[#18181B]/30 hover:bg-[#18181B]/[0.06] hover:text-[#111113] focus-visible:outline-[#111113]"

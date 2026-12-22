@@ -4,6 +4,7 @@ import { useState } from "react";
 import { EclipseHeader } from "@/features/coming-soon/components/EclipseHeader";
 import { HalftoneBackdrop } from "@/features/coming-soon/components/HalftoneBackdrop";
 import { NotifyForm } from "@/features/coming-soon/components/NotifyForm";
+import { PrivacyPolicyModal } from "@/features/coming-soon/components/PrivacyPolicyModal";
 import { SocialIconLinks } from "@/features/coming-soon/components/SocialIconLinks";
 import {
   COMING_SOON_CONTENT,
@@ -19,7 +20,8 @@ const CORNER_CROSSHAIRS = [
 
 export function ComingSoonView() {
   const [theme, setTheme] = useState<ComingSoonTheme>("dark");
-  const { hero, footer } = COMING_SOON_CONTENT;
+  const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
+  const { hero, footer, privacy } = COMING_SOON_CONTENT;
   const isDark = theme === "dark";
 
   const hasTrailingPeriod = hero.headline.endsWith(".");
@@ -30,7 +32,7 @@ export function ComingSoonView() {
   return (
     <div
       data-coming-soon-theme={theme}
-      className={`relative flex min-h-dvh w-full max-w-full flex-col justify-between overflow-x-hidden bg-transparent transition-colors duration-300 lg:h-dvh lg:overflow-hidden ${
+      className={`coming-soon-viewport relative flex min-h-[100dvh] h-[100dvh] w-full max-w-full flex-col justify-between overflow-hidden bg-transparent transition-colors duration-300 ${
         isDark ? "text-[#F5F2EB]" : "text-[#111113]"
       }`}
     >
@@ -65,11 +67,11 @@ export function ComingSoonView() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="relative z-10 mx-auto flex min-h-0 w-full max-w-[1440px] flex-1 flex-col items-center justify-center px-5 py-8 text-center outline-none sm:px-8 lg:px-10 lg:py-0"
+        className="relative z-10 mx-auto flex min-h-0 w-full max-w-[1440px] flex-1 flex-col items-center justify-center px-5 py-2 text-center outline-none sm:px-8 sm:py-6 lg:px-10 lg:py-0"
       >
         <h1
           aria-label={hero.headline}
-          className="max-w-full font-pixel-display text-[clamp(2rem,9.2vw,2.6rem)] leading-[1.06] font-normal tracking-[0.04em] sm:text-[clamp(2.85rem,6.8vw,4rem)] lg:text-[clamp(3.1rem,5.2vw,4.75rem)]"
+          className="max-w-full font-pixel-display text-[clamp(1.75rem,8.4vw,2.45rem)] leading-[1.04] font-normal tracking-[0.04em] sm:text-[clamp(2.85rem,6.8vw,4rem)] lg:text-[clamp(3.1rem,5.2vw,4.75rem)]"
         >
           <span aria-hidden="true">
             {words.map((word, wordIdx) => {
@@ -117,14 +119,14 @@ export function ComingSoonView() {
         </h1>
 
         <p
-          className="boot-fade-up motion-reduce:animate-none mx-auto mt-4 max-w-[34ch] text-center font-sans text-[14px] leading-[1.6] opacity-75 transition-colors duration-300 sm:max-w-[46ch] sm:text-[15px] md:text-[16px]"
+          className="boot-fade-up motion-reduce:animate-none mx-auto mt-2.5 max-w-[32ch] text-center font-sans text-[13px] leading-[1.45] opacity-75 transition-colors duration-300 sm:mt-4 sm:max-w-[46ch] sm:text-[15px] sm:leading-[1.6] md:text-[16px]"
           style={{ animationDelay: "340ms" }}
         >
           {hero.subtitle}
         </p>
 
         <div
-          className="boot-fade-up motion-reduce:animate-none mt-7 w-full sm:mt-8"
+          className="boot-fade-up motion-reduce:animate-none mt-4 w-full sm:mt-8"
           style={{ animationDelay: "420ms" }}
         >
           <NotifyForm theme={theme} />
@@ -142,16 +144,30 @@ export function ComingSoonView() {
         />
 
         <div
-          className="boot-fade-up motion-reduce:animate-none mx-auto flex w-full max-w-[1440px] flex-col items-center gap-3.5 px-5 pt-3 pb-6 sm:px-8 md:grid md:grid-cols-3 md:items-center md:gap-3 md:px-8 md:py-4 lg:px-10"
+          className="boot-fade-up motion-reduce:animate-none mx-auto flex w-full max-w-[1440px] flex-col items-center gap-2 px-5 pt-2 pb-3 sm:px-8 sm:pt-3 sm:pb-5 md:grid md:grid-cols-3 md:items-center md:gap-3 md:px-8 md:py-4 lg:px-10"
           style={{ animationDelay: "480ms" }}
         >
-          <p
-            className={`order-3 text-center font-mono text-[9.5px] tracking-[0.14em] uppercase opacity-60 transition-colors duration-300 md:order-1 md:text-left md:text-[10px] md:opacity-100 ${
+          <div
+            className={`order-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center font-mono text-[9px] tracking-[0.12em] uppercase opacity-70 transition-colors duration-300 md:order-1 md:justify-start md:text-left md:text-[10px] md:tracking-[0.14em] md:opacity-100 ${
               isDark ? "text-[#8A8F98]" : "text-[#52525B]"
             }`}
           >
-            {footer.est}
-          </p>
+            <span>{footer.est}</span>
+            <span aria-hidden="true" className="opacity-45">
+              ·
+            </span>
+            <button
+              type="button"
+              onClick={() => setIsPrivacyOpen(true)}
+              className={`cursor-pointer underline decoration-current/35 underline-offset-4 transition-colors duration-200 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                isDark
+                  ? "hover:text-[#F5F2EB] focus-visible:outline-[#F5F2EB]"
+                  : "hover:text-[#111113] focus-visible:outline-[#111113]"
+              }`}
+            >
+              {privacy.triggerLabel}
+            </button>
+          </div>
 
           {/* Centered Dark | Light theme toggle pill */}
           <div
@@ -190,6 +206,12 @@ export function ComingSoonView() {
           <SocialIconLinks socials={footer.socials} theme={theme} />
         </div>
       </footer>
+
+      <PrivacyPolicyModal
+        isOpen={isPrivacyOpen}
+        onClose={() => setIsPrivacyOpen(false)}
+        theme={theme}
+      />
     </div>
   );
 }

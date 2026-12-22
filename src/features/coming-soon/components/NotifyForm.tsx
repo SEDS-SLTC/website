@@ -98,7 +98,7 @@ export function NotifyForm({ theme }: { theme: ComingSoonTheme }) {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className={`flex flex-col gap-3 rounded-2xl border p-3 backdrop-blur-md transition-colors duration-300 sm:h-[54px] sm:flex-row sm:items-center sm:gap-2 sm:rounded-full sm:p-1.5 ${
+        className={`flex flex-col gap-2 rounded-2xl border p-2.5 backdrop-blur-md transition-colors duration-300 sm:h-[54px] sm:flex-row sm:items-center sm:gap-2 sm:rounded-full sm:p-1.5 ${
           isDark
             ? "border-[#F4F4F5]/[0.12] bg-[#09090B]/75"
             : "border-[#18181B]/[0.12] bg-[#F2F2F0]/85"
@@ -137,7 +137,7 @@ export function NotifyForm({ theme }: { theme: ComingSoonTheme }) {
           placeholder={waitlist.placeholder}
           aria-invalid={statusKind === "error" ? "true" : undefined}
           aria-describedby={statusMessage ? "waitlist-status" : undefined}
-          className={`waitlist-input h-12 min-h-[48px] w-full min-w-0 rounded-xl border border-transparent px-4 py-3 font-sans text-[16px] leading-normal transition-colors duration-200 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 sm:h-full sm:min-h-0 sm:flex-1 sm:rounded-full sm:border-0 sm:bg-transparent sm:py-0 sm:text-sm ${
+          className={`waitlist-input h-11 min-h-[44px] w-full min-w-0 rounded-xl border border-transparent px-4 py-2.5 font-sans text-base leading-normal transition-colors duration-200 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 sm:h-full sm:min-h-0 sm:flex-1 sm:rounded-full sm:border-0 sm:bg-transparent sm:py-0 sm:text-sm ${
             isDark
               ? "bg-white/[0.05] text-[#F5F2EB] placeholder:text-[#8A8F98] focus:border-white/20 focus-visible:ring-2 focus-visible:ring-[#F4F4F5]/20"
               : "bg-black/[0.04] text-[#111113] placeholder:text-[#52525B] focus:border-black/20 focus-visible:ring-2 focus-visible:ring-[#18181B]/15"
@@ -150,7 +150,7 @@ export function NotifyForm({ theme }: { theme: ComingSoonTheme }) {
           whileHover={prefersReducedMotion || isSubmitting ? undefined : { scale: 1.02 }}
           whileTap={prefersReducedMotion || isSubmitting ? undefined : { scale: 0.98 }}
           transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-          className={`group inline-flex h-12 min-h-[48px] w-full shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-5 font-sans text-xs font-medium tracking-[0.01em] transition-[background-color,color,opacity] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-70 sm:h-full sm:min-h-0 sm:w-auto sm:rounded-full ${
+          className={`group inline-flex h-11 min-h-[44px] w-full shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl px-5 font-sans text-xs font-medium tracking-[0.01em] transition-[background-color,color,opacity] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-70 sm:h-full sm:min-h-0 sm:w-auto sm:rounded-full ${
             isDark
               ? "bg-[#F5F2EB] text-[#09090B] hover:bg-white focus-visible:outline-[#F5F2EB]"
               : "bg-[#111113] text-[#F2F2F0] hover:bg-black focus-visible:outline-[#111113]"
@@ -177,7 +177,7 @@ export function NotifyForm({ theme }: { theme: ComingSoonTheme }) {
         id="waitlist-status"
         role="status"
         aria-live="polite"
-        className="mt-3 min-h-[1.25rem] text-center"
+        className="mt-1.5 min-h-[1rem] text-center sm:mt-3 sm:min-h-[1.25rem]"
       >
         {statusMessage && (
           <p

@@ -1,24 +1,38 @@
-import type { Metadata } from "next";
-import { SITE_CONFIG } from "@/data/site";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+const SITE_TITLE =
+  "SEDS SLTC | Students for the Exploration & Development of Space";
+const SITE_DESCRIPTION =
+  "The official student-led chapter of SEDS at Sri Lanka Technological Campus (SLTC Research University). Advancing aerospace engineering, astrophysics, satellite research, and space technology in Sri Lanka.";
+const SITE_URL = "https://seds.sltc.ac.lk";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#09090B",
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: SITE_CONFIG.seo.title,
+    default: SITE_TITLE,
     template: "%s | SEDS SLTC",
   },
-  description: SITE_CONFIG.seo.description,
+  description: SITE_DESCRIPTION,
   openGraph: {
-    title: SITE_CONFIG.seo.title,
-    description: SITE_CONFIG.seo.description,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    siteName: "SEDS SLTC",
+    url: SITE_URL,
     type: "website",
     locale: "en_US",
-    siteName: "SEDS SLTC",
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_CONFIG.seo.title,
-    description: SITE_CONFIG.seo.description,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
 };
 
@@ -33,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           crossOrigin="anonymous"
         />
       </head>
-      <body className="min-h-screen bg-[#09090B] text-[#F5F2EB] antialiased selection:bg-[#F4F4F5]/[0.22] selection:text-white">
+      <body className="min-h-[100dvh] bg-[#09090B] text-[#F5F2EB] antialiased selection:bg-[#F4F4F5]/[0.22] selection:text-white">
         {children}
       </body>
     </html>
