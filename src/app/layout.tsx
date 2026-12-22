@@ -1,10 +1,5 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/data/site";
-import { Footer } from "@/components/layout/Footer";
-import { JoinSection } from "@/components/layout/JoinSection";
-import { Navbar } from "@/components/layout/Navbar";
-import { SpaceBackground } from "@/components/layout/SpaceBackground";
-import { ScrollToHash } from "@/components/ui/ScrollToHash";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -38,17 +33,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           crossOrigin="anonymous"
         />
       </head>
-      <body className="min-h-screen bg-[#03050B] text-[#F4F7FB] antialiased selection:bg-[#4F9CF9]/30 selection:text-white">
-        <div className="relative flex min-h-screen flex-col bg-[#03050B] text-[#F4F7FB]">
-          <SpaceBackground />
-          <ScrollToHash />
-          <Navbar />
-          <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
-            {children}
-          </main>
-          <JoinSection />
-          <Footer />
-        </div>
+      <body className="min-h-screen bg-[#09090B] text-[#F5F2EB] antialiased selection:bg-[#F4F4F5]/[0.22] selection:text-white">
+        {children}
       </body>
     </html>
   );

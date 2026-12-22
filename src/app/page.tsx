@@ -1,17 +1,14 @@
-import { AboutSection } from "@/components/home/AboutSection";
-import { DivisionsOverviewSection } from "@/components/home/DivisionsOverviewSection";
-import { HeroSection } from "@/components/home/HeroSection";
-import { LatestNewsSection } from "@/components/home/LatestNewsSection";
-import { StargazeSection } from "@/components/home/StargazeSection";
+import type { Metadata } from "next";
+import { SITE_CONFIG } from "@/data/site";
+import { ComingSoonView } from "@/features/coming-soon";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "SEDS SLTC — Coming Soon",
+  },
+  description: SITE_CONFIG.seo.description,
+};
 
 export default function HomePage() {
-  return (
-    <>
-      <HeroSection />
-      <AboutSection />
-      <LatestNewsSection />
-      <DivisionsOverviewSection />
-      <StargazeSection />
-    </>
-  );
+  return <ComingSoonView />;
 }
