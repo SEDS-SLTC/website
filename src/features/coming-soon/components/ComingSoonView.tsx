@@ -71,7 +71,7 @@ export function ComingSoonView() {
       >
         <h1
           aria-label={hero.headline}
-          className="max-w-full font-pixel-display text-[clamp(1.85rem,8.6vw,2.45rem)] leading-[1.04] font-normal tracking-[0.04em] sm:text-[clamp(2.85rem,6.8vw,4rem)] lg:text-[clamp(3.1rem,5.2vw,4.75rem)]"
+          className="max-w-full font-pixel-display text-[clamp(2.05rem,9.4vw,2.7rem)] leading-[1.04] font-normal tracking-[0.04em] sm:text-[clamp(3.15rem,7.4vw,4.4rem)] lg:text-[clamp(3.4rem,5.7vw,5.2rem)]"
         >
           <span aria-hidden="true">
             {words.map((word, wordIdx) => {
@@ -126,7 +126,7 @@ export function ComingSoonView() {
         </p>
 
         <div
-          className="boot-fade-up motion-reduce:animate-none mt-5 w-full sm:mt-8"
+          className="boot-fade-up motion-reduce:animate-none waitlist-hero-gap mt-5 w-full sm:mt-8"
           style={{ animationDelay: "420ms" }}
         >
           <NotifyForm theme={theme} />

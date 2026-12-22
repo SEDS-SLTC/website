@@ -93,6 +93,13 @@ body {
   }
 }
 
+/* Extra breathing room between tagline and waitlist form on tall phones */
+@media (max-width: 639px) and (min-height: 750px) {
+  .waitlist-hero-gap {
+    margin-top: 2rem;
+  }
+}
+
 @layer base {
   h1,
   h2,

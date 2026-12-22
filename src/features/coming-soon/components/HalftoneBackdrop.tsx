@@ -509,10 +509,10 @@ export function HalftoneBackdrop({ theme }: { theme: ComingSoonTheme }) {
 
       {/* Art-directed SLTC Padukka dish watermark — mobile */}
       <div
-        className="dish-layer-mobile pointer-events-none absolute bottom-[-2%] left-1/2 z-[1] w-[min(130vw,68dvh)] max-w-[600px] -translate-x-1/2 select-none"
+        className="dish-layer-mobile pointer-events-none absolute bottom-[-4%] left-1/2 z-[1] w-[min(165vw,78dvh)] max-w-[720px] -translate-x-1/2 select-none"
         style={{
-          maskImage: "radial-gradient(ellipse 68% 68% at 50% 56%, black 48%, transparent 88%)",
-          WebkitMaskImage: "radial-gradient(ellipse 68% 68% at 50% 56%, black 48%, transparent 88%)",
+          maskImage: "radial-gradient(ellipse 72% 72% at 50% 58%, black 52%, transparent 90%)",
+          WebkitMaskImage: "radial-gradient(ellipse 72% 72% at 50% 58%, black 52%, transparent 90%)",
         }}
       >
         <Image
@@ -520,13 +520,13 @@ export function HalftoneBackdrop({ theme }: { theme: ComingSoonTheme }) {
           alt=""
           width={1200}
           height={1200}
-          sizes="(max-width: 639px) 130vw, 600px"
+          sizes="(max-width: 639px) 165vw, 720px"
           aria-hidden="true"
           priority={false}
           className={`dish-breathe motion-reduce:animate-none h-auto w-full transition-[opacity,filter] duration-300 ${
             isDark
-              ? "opacity-[0.15] mix-blend-screen"
-              : "invert opacity-[0.12] mix-blend-multiply"
+              ? "opacity-[0.14] mix-blend-screen"
+              : "invert opacity-[0.11] mix-blend-multiply"
           }`}
         />
       </div>
