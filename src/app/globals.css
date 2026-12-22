@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -15,6 +15,7 @@
   --border-strong: rgba(226, 232, 240, 0.2);
   --font-inter: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-space-grotesk: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: "Cinzel", Georgia, "Times New Roman", serif;
   --font-jetbrains-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -23,6 +24,8 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Silkscreen", ui-monospace, monospace;
+  --font-serif: var(--font-editorial), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -40,12 +43,70 @@ body {
   overflow-x: clip;
 }
 
-h1,
-h2,
-h3,
-h4,
-.font-heading {
-  font-family: var(--font-heading);
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+}
+
+.font-pixel-display {
+  font-family: "Silkscreen", "Space Grotesk", ui-monospace, monospace;
+}
+
+/* Theme-aware text selection highlights */
+[data-coming-soon-theme="dark"] ::selection {
+  background: rgba(244, 244, 245, 0.22);
+  color: #ffffff;
+}
+
+[data-coming-soon-theme="light"] ::selection {
+  background: rgba(17, 17, 19, 0.16);
+  color: #09090b;
+}
+
+/* Theme-aware Chrome/Edge autofill styling for waitlist input */
+.waitlist-input:-webkit-autofill,
+.waitlist-input:-webkit-autofill:hover,
+.waitlist-input:-webkit-autofill:focus,
+.waitlist-input:-webkit-autofill:active {
+  -webkit-text-fill-color: #f5f2eb;
+  caret-color: #f5f2eb;
+  -webkit-box-shadow: 0 0 0 1000px #141417 inset;
+  box-shadow: 0 0 0 1000px #141417 inset;
+  border-radius: inherit;
+  transition: background-color 9999s ease-out 0s;
+}
+
+[data-coming-soon-theme="light"] .waitlist-input:-webkit-autofill,
+[data-coming-soon-theme="light"] .waitlist-input:-webkit-autofill:hover,
+[data-coming-soon-theme="light"] .waitlist-input:-webkit-autofill:focus,
+[data-coming-soon-theme="light"] .waitlist-input:-webkit-autofill:active {
+  -webkit-text-fill-color: #111113;
+  caret-color: #111113;
+  -webkit-box-shadow: 0 0 0 1000px #e8e8e6 inset;
+  box-shadow: 0 0 0 1000px #e8e8e6 inset;
+}
+
+@media (min-width: 640px) {
+  .waitlist-input:-webkit-autofill,
+  .waitlist-input:-webkit-autofill:hover,
+  .waitlist-input:-webkit-autofill:focus,
+  .waitlist-input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #09090b inset;
+    box-shadow: 0 0 0 1000px #09090b inset;
+  }
+
+  [data-coming-soon-theme="light"] .waitlist-input:-webkit-autofill,
+  [data-coming-soon-theme="light"] .waitlist-input:-webkit-autofill:hover,
+  [data-coming-soon-theme="light"] .waitlist-input:-webkit-autofill:focus,
+  [data-coming-soon-theme="light"] .waitlist-input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #f2f2f0 inset;
+    box-shadow: 0 0 0 1000px #f2f2f0 inset;
+  }
 }
 
 /* Offset anchored sections cleanly below sticky command bar */
@@ -108,6 +169,222 @@ dialog::backdrop {
   animation-play-state: paused;
 }
 
+/* Coming-soon GPU-composited boot & ambient animations */
+@keyframes amber-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  80%,
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+@keyframes boot-line-draw {
+  from {
+    transform: scaleX(0);
+    opacity: 0.35;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes boot-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dish-breathe {
+  0%,
+  100% {
+    transform: scale3d(1, 1, 1);
+  }
+  50% {
+    transform: scale3d(1.022, 1.022, 1);
+  }
+}
+
+@keyframes logo-settle {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes logo-glint {
+  0% {
+    transform: translate3d(-145%, 0, 0);
+  }
+  18% {
+    transform: translate3d(145%, 0, 0);
+  }
+  100% {
+    transform: translate3d(145%, 0, 0);
+  }
+}
+
+@keyframes logo-sat-3d {
+  0%,
+  100% {
+    transform: perspective(400px) translate3d(0, -1.5px, 0) rotateY(-18deg) rotateX(10deg);
+  }
+  50% {
+    transform: perspective(400px) translate3d(0, 1.5px, 0) rotateY(18deg) rotateX(-10deg);
+  }
+}
+
+.boot-line-draw {
+  transform-origin: left center;
+  animation: boot-line-draw 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.boot-fade-up {
+  animation: boot-fade-up 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.dish-breathe {
+  animation: dish-breathe 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.logo-settle {
+  animation: logo-settle 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity;
+}
+
+.logo-sat-3d {
+  transform-origin: 62.02% 15.84%;
+  animation: logo-sat-3d 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.logo-sheen-mask {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: url("/seds-sltc-logo-base.png");
+  -webkit-mask-image: url("/seds-sltc-logo-base.png");
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-position: center;
+}
+
+.logo-sheen-mask::after {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background: linear-gradient(
+    115deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 68%
+  );
+  animation: logo-glint 8s cubic-bezier(0.22, 1, 0.36, 1) 1.2s infinite;
+  will-change: transform;
+}
+
+@keyframes headline-char-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes headline-shimmer {
+  0% {
+    background-position: 140% 0;
+  }
+  26% {
+    background-position: -140% 0;
+  }
+  100% {
+    background-position: -140% 0;
+  }
+}
+
+@keyframes headline-cursor-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.headline-char-in {
+  display: inline-block;
+  animation: headline-char-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.headline-shimmer-dark {
+  display: inline-block;
+  background-image: linear-gradient(
+    105deg,
+    #c9c6be 0%,
+    #c9c6be 36%,
+    #ffffff 50%,
+    #c9c6be 64%,
+    #c9c6be 100%
+  );
+  background-size: 260% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: headline-shimmer 5.5s ease-in-out infinite;
+}
+
+.headline-shimmer-light {
+  display: inline-block;
+  background-image: linear-gradient(
+    105deg,
+    #111113 0%,
+    #111113 36%,
+    #71717a 50%,
+    #111113 64%,
+    #111113 100%
+  );
+  background-size: 260% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: headline-shimmer 5.5s ease-in-out infinite;
+}
+
+.headline-cursor-blink {
+  display: inline-block;
+  animation: headline-cursor-blink 1.3s steps(2, end) infinite;
+}
+
+.amber-ping {
+  animation: amber-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
 /* Hide horizontal scrollbar on custom rails while preserving accessibility */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -157,5 +434,48 @@ dialog::backdrop {
   .stargaze-marquee-track {
     animation: none;
     transform: none;
+  }
+
+  .boot-line-draw,
+  .boot-fade-up,
+  .dish-breathe,
+  .logo-settle,
+  .logo-sat-3d,
+  .headline-char-in,
+  .headline-shimmer-dark,
+  .headline-shimmer-light,
+  .headline-cursor-blink,
+  .amber-ping {
+    animation: none;
+  }
+
+  .boot-line-draw,
+  .boot-fade-up,
+  .dish-breathe,
+  .logo-settle,
+  .logo-sat-3d {
+    opacity: 1;
+    transform: none;
+  }
+
+  .logo-sheen-mask::after {
+    animation: none;
+    display: none;
+  }
+
+  .headline-char-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .headline-shimmer-dark,
+  .headline-shimmer-light {
+    background: none;
+    color: inherit;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  .amber-ping {
+    opacity: 0;
   }
 }
