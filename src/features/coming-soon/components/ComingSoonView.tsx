@@ -144,22 +144,64 @@ export function ComingSoonView() {
         />
 
         <div
-          className="boot-fade-up motion-reduce:animate-none mx-auto flex w-full max-w-[1440px] flex-col items-center px-5 pt-3.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-8 sm:pt-3 sm:pb-5 md:grid md:grid-cols-3 md:items-center md:gap-3 md:px-8 md:py-4 lg:px-10"
+          className="boot-fade-up motion-reduce:animate-none mx-auto flex w-full max-w-[1440px] flex-col items-center px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-8 sm:pt-3 sm:pb-5 md:grid md:grid-cols-3 md:items-center md:gap-3 md:px-8 md:py-4 lg:px-10"
           style={{ animationDelay: "480ms" }}
         >
+          {/* Row 1 on mobile: theme toggle + socials; unwraps on md+ grid */}
+          <div className="mx-auto flex w-full max-w-[360px] items-center justify-between gap-3 md:contents">
+            {/* Centered Dark | Light theme toggle pill */}
+            <div
+              role="group"
+              aria-label="Color theme"
+              className={`inline-flex shrink-0 items-center rounded-full border p-0.5 font-mono text-[10px] tracking-[0.1em] backdrop-blur-md transition-colors duration-300 md:order-2 md:mx-auto ${
+                isDark
+                  ? "border-[#F4F4F5]/[0.12] bg-[#09090B]/70"
+                  : "border-[#18181B]/[0.12] bg-[#F2F2F0]/80"
+              }`}
+            >
+              {(["dark", "light"] as const).map((option) => {
+                const active = theme === option;
+                return (
+                  <button
+                    key={option}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setTheme(option)}
+                    className={`cursor-pointer rounded-full px-3 py-1 capitalize transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-3.5 ${
+                      active
+                        ? isDark
+                          ? "bg-[#F4F4F5]/[0.14] text-[#F5F2EB] focus-visible:outline-[#F5F2EB]"
+                          : "bg-[#18181B]/[0.12] text-[#111113] focus-visible:outline-[#111113]"
+                        : isDark
+                          ? "text-[#8A8F98] hover:text-[#F5F2EB] focus-visible:outline-[#F5F2EB]"
+                          : "text-[#52525B] hover:text-[#111113] focus-visible:outline-[#111113]"
+                    }`}
+                  >
+                    {option}
+                  </button>
+                );
+              })}
+            </div>
+
+            <SocialIconLinks socials={footer.socials} theme={theme} />
+          </div>
+
+          {/* Row 2 on mobile: legal footer; left column on md+ grid */}
           <div
-            className={`order-3 mt-3.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center font-mono text-[9px] tracking-[0.12em] uppercase opacity-70 transition-colors duration-300 md:order-1 md:mt-0 md:justify-start md:text-left md:text-[10px] md:tracking-[0.14em] md:opacity-100 ${
-              isDark ? "text-[#8A8F98]" : "text-[#52525B]"
+            className={`mx-auto mt-3 flex w-full max-w-[360px] items-center justify-between gap-2 border-t pt-3 font-mono text-[9.5px] tracking-[0.05em] uppercase opacity-75 transition-colors duration-300 min-[400px]:text-[10.5px] sm:text-[11px] md:order-1 md:mx-0 md:mt-0 md:max-w-none md:justify-start md:border-t-0 md:pt-0 md:text-left md:text-[10px] md:tracking-[0.14em] md:opacity-100 ${
+              isDark
+                ? "border-[#F4F4F5]/[0.08] text-[#8A8F98]"
+                : "border-[#18181B]/[0.08] text-[#52525B]"
             }`}
           >
-            <span>{footer.est}</span>
-            <span aria-hidden="true" className="opacity-45">
+            <span className="whitespace-nowrap">{footer.est}</span>
+            <span aria-hidden="true" className="hidden opacity-45 md:inline">
               ·
             </span>
             <button
               type="button"
               onClick={() => setIsPrivacyOpen(true)}
-              className={`cursor-pointer underline decoration-current/35 underline-offset-4 transition-colors duration-200 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 ${
+              className={`shrink-0 cursor-pointer whitespace-nowrap underline decoration-current/35 underline-offset-4 transition-colors duration-200 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 ${
                 isDark
                   ? "hover:text-[#F5F2EB] focus-visible:outline-[#F5F2EB]"
                   : "hover:text-[#111113] focus-visible:outline-[#111113]"
@@ -168,42 +210,6 @@ export function ComingSoonView() {
               {privacy.triggerLabel}
             </button>
           </div>
-
-          {/* Centered Dark | Light theme toggle pill */}
-          <div
-            role="group"
-            aria-label="Color theme"
-            className={`order-1 mx-auto inline-flex items-center rounded-full border p-0.5 font-mono text-[10px] tracking-[0.1em] backdrop-blur-md transition-colors duration-300 md:order-2 ${
-              isDark
-                ? "border-[#F4F4F5]/[0.12] bg-[#09090B]/70"
-                : "border-[#18181B]/[0.12] bg-[#F2F2F0]/80"
-            }`}
-          >
-            {(["dark", "light"] as const).map((option) => {
-              const active = theme === option;
-              return (
-                <button
-                  key={option}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setTheme(option)}
-                  className={`cursor-pointer rounded-full px-3.5 py-1 capitalize transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                    active
-                      ? isDark
-                        ? "bg-[#F4F4F5]/[0.14] text-[#F5F2EB] focus-visible:outline-[#F5F2EB]"
-                        : "bg-[#18181B]/[0.12] text-[#111113] focus-visible:outline-[#111113]"
-                      : isDark
-                        ? "text-[#8A8F98] hover:text-[#F5F2EB] focus-visible:outline-[#F5F2EB]"
-                        : "text-[#52525B] hover:text-[#111113] focus-visible:outline-[#111113]"
-                  }`}
-                >
-                  {option}
-                </button>
-              );
-            })}
-          </div>
-
-          <SocialIconLinks socials={footer.socials} theme={theme} />
         </div>
       </footer>
 

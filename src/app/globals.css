@@ -61,6 +61,38 @@ body {
   }
 }
 
+/* Orientation-aware halftone dish layers (mobile, portrait tablet, landscape desktop) */
+.dish-layer-mobile {
+  display: block;
+}
+
+.dish-layer-tablet-portrait,
+.dish-layer-desktop {
+  display: none;
+}
+
+@media (min-width: 640px) and (max-width: 1080px) and (orientation: portrait) {
+  .dish-layer-mobile,
+  .dish-layer-desktop {
+    display: none;
+  }
+
+  .dish-layer-tablet-portrait {
+    display: block;
+  }
+}
+
+@media (min-width: 640px) and (orientation: landscape), (min-width: 1081px) {
+  .dish-layer-mobile,
+  .dish-layer-tablet-portrait {
+    display: none;
+  }
+
+  .dish-layer-desktop {
+    display: block;
+  }
+}
+
 @layer base {
   h1,
   h2,

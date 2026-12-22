@@ -459,9 +459,9 @@ export function HalftoneBackdrop({ theme }: { theme: ComingSoonTheme }) {
     >
       <canvas ref={canvasRef} className="absolute inset-0 z-0 h-full w-full" />
 
-      {/* Art-directed SLTC Padukka dish watermark — tablet/desktop */}
+      {/* Art-directed SLTC Padukka dish watermark — landscape desktop */}
       <div
-        className="pointer-events-none absolute right-[-6%] bottom-[-4%] z-[1] hidden w-[clamp(380px,56vw,520px)] select-none sm:block lg:right-[-4%] lg:bottom-[-6%] lg:w-[clamp(440px,46vw,680px)]"
+        className="dish-layer-desktop pointer-events-none absolute right-[-6%] bottom-[-4%] z-[1] w-[clamp(380px,56vw,520px)] select-none lg:right-[-4%] lg:bottom-[-6%] lg:w-[clamp(440px,46vw,680px)]"
         style={{
           maskImage: "radial-gradient(ellipse at 68% 68%, black 42%, transparent 86%)",
           WebkitMaskImage: "radial-gradient(ellipse at 68% 68%, black 42%, transparent 86%)",
@@ -483,12 +483,12 @@ export function HalftoneBackdrop({ theme }: { theme: ComingSoonTheme }) {
         />
       </div>
 
-      {/* Art-directed SLTC Padukka dish watermark — mobile */}
+      {/* Art-directed SLTC Padukka dish watermark — portrait tablet */}
       <div
-        className="pointer-events-none absolute bottom-[-10%] left-1/2 z-[1] w-[144vw] max-w-[600px] -translate-x-1/2 select-none sm:hidden"
+        className="dish-layer-tablet-portrait pointer-events-none absolute bottom-[4%] left-1/2 z-[1] w-[clamp(420px,72vw,760px)] -translate-x-1/2 select-none"
         style={{
-          maskImage: "radial-gradient(circle at 50% 58%, black 38%, transparent 82%)",
-          WebkitMaskImage: "radial-gradient(circle at 50% 58%, black 38%, transparent 82%)",
+          maskImage: "radial-gradient(circle at 50% 54%, black 44%, transparent 86%)",
+          WebkitMaskImage: "radial-gradient(circle at 50% 54%, black 44%, transparent 86%)",
         }}
       >
         <Image
@@ -496,7 +496,31 @@ export function HalftoneBackdrop({ theme }: { theme: ComingSoonTheme }) {
           alt=""
           width={1200}
           height={1200}
-          sizes="(max-width: 639px) 144vw, 600px"
+          sizes="(max-width: 1080px) 72vw, 760px"
+          aria-hidden="true"
+          priority={false}
+          className={`dish-breathe motion-reduce:animate-none h-auto w-full transition-[opacity,filter] duration-300 ${
+            isDark
+              ? "opacity-[0.18] mix-blend-screen"
+              : "invert opacity-[0.14] mix-blend-multiply"
+          }`}
+        />
+      </div>
+
+      {/* Art-directed SLTC Padukka dish watermark — mobile */}
+      <div
+        className="dish-layer-mobile pointer-events-none absolute bottom-[6%] left-1/2 z-[1] w-[92vw] max-w-[420px] -translate-x-1/2 select-none"
+        style={{
+          maskImage: "radial-gradient(circle at 50% 54%, black 42%, transparent 86%)",
+          WebkitMaskImage: "radial-gradient(circle at 50% 54%, black 42%, transparent 86%)",
+        }}
+      >
+        <Image
+          src="/sltc-dish-halftone.png"
+          alt=""
+          width={1200}
+          height={1200}
+          sizes="(max-width: 639px) 92vw, 420px"
           aria-hidden="true"
           priority={false}
           className={`dish-breathe motion-reduce:animate-none h-auto w-full transition-[opacity,filter] duration-300 ${

@@ -46,7 +46,7 @@ export function SocialIconLinks({
 
   return (
     <div
-      className="order-2 mt-4 flex items-center justify-center gap-3 md:order-3 md:mt-0 md:justify-end md:gap-2.5"
+      className="flex items-center justify-end gap-2 sm:gap-2.5 md:order-3 md:justify-end md:gap-2.5"
       role="list"
       aria-label="SEDS SLTC social links"
     >
