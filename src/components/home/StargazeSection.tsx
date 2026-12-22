@@ -99,15 +99,17 @@ export function StargazeSection() {
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>
 
-                  <a
-                    href={event.externalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 rounded-lg border border-white/20 bg-[#080D1A]/65 px-5 py-3.5 text-sm font-semibold text-[#F4F7FB] backdrop-blur-md transition-all duration-200 hover:border-[#E6B86A]/50 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6B86A]"
-                  >
-                    <span>{event.ctaLabel}</span>
-                    <ExternalLink className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </a>
+                  {event.externalUrl && (
+                    <a
+                      href={event.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-2 rounded-lg border border-white/20 bg-[#080D1A]/65 px-5 py-3.5 text-sm font-semibold text-[#F4F7FB] backdrop-blur-md transition-all duration-200 hover:border-[#E6B86A]/50 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6B86A]"
+                    >
+                      <span>{event.ctaLabel}</span>
+                      <ExternalLink className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
+                  )}
                 </div>
               </div>
 

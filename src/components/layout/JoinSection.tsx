@@ -75,8 +75,16 @@ export function JoinSection() {
           <div className="mt-10 flex flex-col items-center justify-center gap-5">
             <a
               href={SITE_CONFIG.join.registrationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={
+                SITE_CONFIG.join.registrationUrl.startsWith("http")
+                  ? "_blank"
+                  : undefined
+              }
+              rel={
+                SITE_CONFIG.join.registrationUrl.startsWith("http")
+                  ? "noopener noreferrer"
+                  : undefined
+              }
               className="group inline-flex items-center gap-2.5 rounded-lg bg-[#F4F7FB] px-8 py-4 text-sm font-semibold text-[#03050B] transition-all duration-200 hover:bg-[#DBEAFE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7DD3FC]"
             >
               <span>{SITE_CONFIG.join.ctaLabel}</span>
