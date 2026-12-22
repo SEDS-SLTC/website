@@ -1,0 +1,195 @@
+"use client";
+
+import { useState } from "react";
+import { EclipseHeader } from "@/features/coming-soon/components/EclipseHeader";
+import { HalftoneBackdrop } from "@/features/coming-soon/components/HalftoneBackdrop";
+import { NotifyForm } from "@/features/coming-soon/components/NotifyForm";
+import { SocialIconLinks } from "@/features/coming-soon/components/SocialIconLinks";
+import {
+  COMING_SOON_CONTENT,
+  type ComingSoonTheme,
+} from "@/features/coming-soon/data/comingSoon";
+
+const CORNER_CROSSHAIRS = [
+  "top-3 left-3",
+  "top-3 right-3",
+  "bottom-3 left-3",
+  "bottom-3 right-3",
+] as const;
+
+export function ComingSoonView() {
+  const [theme, setTheme] = useState<ComingSoonTheme>("dark");
+  const { hero, footer } = COMING_SOON_CONTENT;
+  const isDark = theme === "dark";
+
+  const hasTrailingPeriod = hero.headline.endsWith(".");
+  const stem = hasTrailingPeriod ? hero.headline.slice(0, -1) : hero.headline;
+  const words = stem.split(" ");
+  let charCounter = 0;
+
+  return (
+    <div
+      data-coming-soon-theme={theme}
+      className={`relative flex min-h-dvh w-full max-w-full flex-col justify-between overflow-x-hidden bg-transparent transition-colors duration-300 lg:h-dvh lg:overflow-hidden ${
+        isDark ? "text-[#F5F2EB]" : "text-[#111113]"
+      }`}
+    >
+      <a
+        href="#main-content"
+        className={`sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:border focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:tracking-[0.14em] focus:uppercase focus:shadow-lg ${
+          isDark
+            ? "focus:border-[#F4F4F5]/30 focus:bg-[#09090B] focus:text-[#F5F2EB]"
+            : "focus:border-[#18181B]/30 focus:bg-[#F2F2F0] focus:text-[#111113]"
+        }`}
+      >
+        Skip to main content
+      </a>
+
+      <HalftoneBackdrop theme={theme} />
+
+      {/* Faint viewport corner crosshair ticks */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-10 hidden sm:block">
+        {CORNER_CROSSHAIRS.map((pos) => (
+          <span
+            key={pos}
+            className={`absolute ${pos} h-2.5 w-2.5 opacity-[0.08]`}
+          >
+            <span className="absolute top-1/2 left-0 h-px w-full -translate-y-1/2 bg-current" />
+            <span className="absolute top-0 left-1/2 h-full w-px -translate-x-1/2 bg-current" />
+          </span>
+        ))}
+      </div>
+
+      <EclipseHeader theme={theme} />
+
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="relative z-10 mx-auto flex min-h-0 w-full max-w-[1440px] flex-1 flex-col items-center justify-center px-5 py-8 text-center outline-none sm:px-8 lg:px-10 lg:py-0"
+      >
+        <h1
+          aria-label={hero.headline}
+          className="max-w-full font-pixel-display text-[clamp(2rem,9.2vw,2.6rem)] leading-[1.06] font-normal tracking-[0.04em] sm:text-[clamp(2.85rem,6.8vw,4rem)] lg:text-[clamp(3.1rem,5.2vw,4.75rem)]"
+        >
+          <span aria-hidden="true">
+            {words.map((word, wordIdx) => {
+              const isLastWord = wordIdx === words.length - 1;
+              return (
+                <span key={`${word}-${wordIdx}`}>
+                  {wordIdx > 0 && " "}
+                  <span className="inline-flex whitespace-nowrap">
+                    {Array.from(word).map((char, localIdx) => {
+                      const idx = charCounter++;
+                      return (
+                        <span
+                          key={`${char}-${localIdx}`}
+                          className="headline-char-in motion-reduce:animate-none"
+                          style={{ animationDelay: `${160 + idx * 28}ms` }}
+                        >
+                          <span
+                            className={`${
+                              isDark
+                                ? "headline-shimmer-dark"
+                                : "headline-shimmer-light"
+                            } motion-reduce:animate-none`}
+                            style={{ animationDelay: `${0.9 + idx * 0.045}s` }}
+                          >
+                            {char}
+                          </span>
+                        </span>
+                      );
+                    })}
+                    {isLastWord && hasTrailingPeriod && (
+                      <span
+                        className="headline-char-in motion-reduce:animate-none"
+                        style={{ animationDelay: `${160 + charCounter * 28}ms` }}
+                      >
+                        <span className="headline-cursor-blink motion-reduce:animate-none">
+                          .
+                        </span>
+                      </span>
+                    )}
+                  </span>
+                </span>
+              );
+            })}
+          </span>
+        </h1>
+
+        <p
+          className="boot-fade-up motion-reduce:animate-none mx-auto mt-4 max-w-[34ch] text-center font-sans text-[14px] leading-[1.6] opacity-75 transition-colors duration-300 sm:max-w-[46ch] sm:text-[15px] md:text-[16px]"
+          style={{ animationDelay: "340ms" }}
+        >
+          {hero.subtitle}
+        </p>
+
+        <div
+          className="boot-fade-up motion-reduce:animate-none mt-7 w-full sm:mt-8"
+          style={{ animationDelay: "420ms" }}
+        >
+          <NotifyForm theme={theme} />
+        </div>
+      </main>
+
+      <footer className="relative z-20 w-full">
+        {/* Animated hairline top divider */}
+        <span
+          aria-hidden="true"
+          className={`boot-line-draw motion-reduce:animate-none pointer-events-none absolute inset-x-0 top-0 h-px transition-colors duration-300 ${
+            isDark ? "bg-[#F4F4F5]/[0.08]" : "bg-[#18181B]/[0.08]"
+          }`}
+          style={{ animationDelay: "140ms" }}
+        />
+
+        <div
+          className="boot-fade-up motion-reduce:animate-none mx-auto flex w-full max-w-[1440px] flex-col items-center gap-3.5 px-5 pt-3 pb-6 sm:px-8 md:grid md:grid-cols-3 md:items-center md:gap-3 md:px-8 md:py-4 lg:px-10"
+          style={{ animationDelay: "480ms" }}
+        >
+          <p
+            className={`order-3 text-center font-mono text-[9.5px] tracking-[0.14em] uppercase opacity-60 transition-colors duration-300 md:order-1 md:text-left md:text-[10px] md:opacity-100 ${
+              isDark ? "text-[#8A8F98]" : "text-[#52525B]"
+            }`}
+          >
+            {footer.est}
+          </p>
+
+          {/* Centered Dark | Light theme toggle pill */}
+          <div
+            role="group"
+            aria-label="Color theme"
+            className={`order-1 mx-auto inline-flex items-center rounded-full border p-0.5 font-mono text-[10px] tracking-[0.1em] backdrop-blur-md transition-colors duration-300 md:order-2 ${
+              isDark
+                ? "border-[#F4F4F5]/[0.12] bg-[#09090B]/70"
+                : "border-[#18181B]/[0.12] bg-[#F2F2F0]/80"
+            }`}
+          >
+            {(["dark", "light"] as const).map((option) => {
+              const active = theme === option;
+              return (
+                <button
+                  key={option}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setTheme(option)}
+                  className={`cursor-pointer rounded-full px-3.5 py-1 capitalize transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                    active
+                      ? isDark
+                        ? "bg-[#F4F4F5]/[0.14] text-[#F5F2EB] focus-visible:outline-[#F5F2EB]"
+                        : "bg-[#18181B]/[0.12] text-[#111113] focus-visible:outline-[#111113]"
+                      : isDark
+                        ? "text-[#8A8F98] hover:text-[#F5F2EB] focus-visible:outline-[#F5F2EB]"
+                        : "text-[#52525B] hover:text-[#111113] focus-visible:outline-[#111113]"
+                  }`}
+                >
+                  {option}
+                </button>
+              );
+            })}
+          </div>
+
+          <SocialIconLinks socials={footer.socials} theme={theme} />
+        </div>
+      </footer>
+    </div>
+  );
+}
