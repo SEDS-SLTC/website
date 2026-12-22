@@ -85,7 +85,10 @@ export function PrivacyPolicyModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0.12 : 0.2 }}
+          transition={{
+            duration: prefersReducedMotion ? 0.12 : 0.24,
+            ease: [0.22, 1, 0.36, 1],
+          }}
           onClick={(event) => {
             if (event.target === event.currentTarget) {
               onClose();
@@ -102,7 +105,7 @@ export function PrivacyPolicyModal({
             initial={
               prefersReducedMotion
                 ? { opacity: 0 }
-                : { opacity: 0, scale: 0.97, y: 8 }
+                : { opacity: 0, scale: 0.96, y: 12 }
             }
             animate={
               prefersReducedMotion
@@ -112,10 +115,10 @@ export function PrivacyPolicyModal({
             exit={
               prefersReducedMotion
                 ? { opacity: 0 }
-                : { opacity: 0, scale: 0.98, y: 6 }
+                : { opacity: 0, scale: 0.97, y: 8 }
             }
             transition={{
-              duration: prefersReducedMotion ? 0.12 : 0.24,
+              duration: prefersReducedMotion ? 0.12 : 0.28,
               ease: [0.22, 1, 0.36, 1],
             }}
             className={`flex max-h-[min(82dvh,640px)] w-full max-w-[540px] flex-col overflow-hidden rounded-2xl border shadow-2xl ${
@@ -140,7 +143,7 @@ export function PrivacyPolicyModal({
                 </p>
                 <h2
                   id="privacy-policy-title"
-                  className="mt-1 font-heading text-lg font-semibold tracking-[-0.02em] sm:text-xl"
+                  className="mt-1.5 font-pixel-display text-[1.1rem] leading-tight font-normal tracking-[0.04em] sm:text-[1.25rem]"
                 >
                   {privacy.title}
                 </h2>
@@ -151,10 +154,10 @@ export function PrivacyPolicyModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close privacy policy"
-                className={`flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                className={`flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-[color,border-color,background-color] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 ${
                   isDark
-                    ? "border-[#F4F4F5]/[0.12] text-[#8A8F98] hover:border-[#F4F4F5]/30 hover:text-[#F5F2EB] focus-visible:outline-[#F5F2EB]"
-                    : "border-[#18181B]/[0.12] text-[#52525B] hover:border-[#18181B]/30 hover:text-[#111113] focus-visible:outline-[#111113]"
+                    ? "border-[#F4F4F5]/[0.12] text-[#8A8F98] hover:border-[#F4F4F5]/30 hover:bg-[#F4F4F5]/[0.08] hover:text-[#F5F2EB] focus-visible:outline-[#F5F2EB]"
+                    : "border-[#18181B]/[0.12] text-[#52525B] hover:border-[#18181B]/30 hover:bg-[#18181B]/[0.06] hover:text-[#111113] focus-visible:outline-[#111113]"
                 }`}
               >
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -163,7 +166,7 @@ export function PrivacyPolicyModal({
 
             {/* Scrollable body */}
             <div
-              className={`privacy-modal-scroll min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6 ${
+              className={`privacy-modal-scroll min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 py-5 sm:px-6 ${
                 isDark
                   ? "privacy-modal-scroll-dark"
                   : "privacy-modal-scroll-light"
@@ -185,52 +188,64 @@ export function PrivacyPolicyModal({
                   >
                     {renderSectionBody(section.body)}
                   </p>
+                  {section.items && (
+                    <ul
+                      className={`mt-2.5 space-y-2 border-l pl-3.5 font-sans text-[13px] leading-[1.55] ${
+                        isDark
+                          ? "border-[#F4F4F5]/[0.14] text-[#A1A1AA]"
+                          : "border-[#18181B]/[0.14] text-[#52525B]"
+                      }`}
+                    >
+                      {section.items.map((item) => (
+                        <li key={item.label}>
+                          <span
+                            className={`font-medium ${
+                              isDark ? "text-[#F5F2EB]" : "text-[#111113]"
+                            }`}
+                          >
+                            {item.label}:
+                          </span>{" "}
+                          {item.detail}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {section.footnote && (
+                    <p
+                      className={`mt-2.5 font-sans text-[12.5px] leading-[1.55] ${
+                        isDark ? "text-[#8A8F98]" : "text-[#52525B]"
+                      }`}
+                    >
+                      {section.footnote}
+                    </p>
+                  )}
                 </section>
               ))}
             </div>
 
-            {/* Footer */}
+            {/* Footer metadata row */}
             <div
-              className={`flex shrink-0 items-center justify-between gap-4 border-t px-5 py-3.5 sm:px-6 ${
-                isDark ? "border-[#F4F4F5]/[0.1]" : "border-[#18181B]/[0.1]"
+              className={`flex shrink-0 flex-col gap-1.5 border-t px-5 py-3.5 font-mono text-[9.5px] tracking-[0.12em] sm:flex-row sm:items-center sm:justify-between sm:px-6 ${
+                isDark
+                  ? "border-[#F4F4F5]/[0.1] text-[#8A8F98]"
+                  : "border-[#18181B]/[0.1] text-[#52525B]"
               }`}
             >
-              <div
-                className={`flex flex-col gap-1 font-mono text-[9.5px] tracking-[0.12em] sm:flex-row sm:items-center sm:gap-2.5 ${
-                  isDark ? "text-[#8A8F98]" : "text-[#52525B]"
-                }`}
-              >
-                <span className="uppercase">
-                  Last updated: {privacy.lastUpdated}
-                </span>
-                <span aria-hidden="true" className="hidden opacity-45 sm:inline">
-                  ·
-                </span>
-                <a
-                  href={privacy.developerCredit.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`normal-case tracking-[0.04em] underline-offset-4 transition-colors duration-200 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                    isDark
-                      ? "text-[#8A8F98] hover:text-[#F5F2EB] focus-visible:outline-[#F5F2EB]"
-                      : "text-[#52525B] hover:text-[#111113] focus-visible:outline-[#111113]"
-                  }`}
-                >
-                  {privacy.developerCredit.label}
-                </a>
-              </div>
-
-              <button
-                type="button"
-                onClick={onClose}
-                className={`cursor-pointer rounded-full px-4 py-1.5 font-sans text-xs font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+              <span className="uppercase">
+                Last updated: {privacy.lastUpdated}
+              </span>
+              <a
+                href={privacy.developerCredit.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`w-fit tracking-[0.04em] normal-case underline-offset-4 transition-colors duration-200 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 ${
                   isDark
-                    ? "bg-[#F5F2EB] text-[#09090B] hover:bg-white focus-visible:outline-[#F5F2EB]"
-                    : "bg-[#111113] text-[#F2F2F0] hover:bg-black focus-visible:outline-[#111113]"
+                    ? "text-[#8A8F98] hover:text-[#F5F2EB] focus-visible:outline-[#F5F2EB]"
+                    : "text-[#52525B] hover:text-[#111113] focus-visible:outline-[#111113]"
                 }`}
               >
-                Close
-              </button>
+                {privacy.developerCredit.label}
+              </a>
             </div>
           </motion.div>
         </motion.div>

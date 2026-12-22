@@ -11,6 +11,18 @@ export interface ComingSoonSocialItem {
   ariaLabel: string;
 }
 
+export interface PrivacyPolicyItem {
+  readonly label: string;
+  readonly detail: string;
+}
+
+export interface PrivacyPolicySection {
+  readonly heading: string;
+  readonly body: string;
+  readonly items?: readonly PrivacyPolicyItem[];
+  readonly footnote?: string;
+}
+
 const WHATSAPP_CHANNEL_URL =
   "https://whatsapp.com/channel/0029Vb6kdXf6xCSMP4yRg73c";
 const LINKEDIN_URL = "https://www.linkedin.com/company/seds-sltc";
@@ -91,29 +103,55 @@ export const COMING_SOON_CONTENT = {
     },
     sections: [
       {
-        heading: "Overview",
-        body: "SEDS SLTC is committed to protecting subscriber privacy in accordance with Sri Lanka's Personal Data Protection Act, No. 9 of 2022 (PDPA) and standard global privacy practices. This policy applies strictly to our launch waitlist page and will be updated prior to the full SEDS SLTC platform launch.",
+        heading: "Legal Compliance & Overview",
+        body: "Because this website is accessible worldwide, SEDS SLTC applies these high-standard privacy principles to all waitlist subscribers regardless of location, aligned with:",
+        items: [
+          {
+            label: "Sri Lanka",
+            detail:
+              "Personal Data Protection Act, No. 9 of 2022 (PDPA), as amended by the Personal Data Protection (Amendment) Act, No. 22 of 2025.",
+          },
+          {
+            label: "European Union / EEA",
+            detail: "General Data Protection Regulation (GDPR).",
+          },
+          {
+            label: "United Kingdom",
+            detail: "UK GDPR and Data Protection Act 2018.",
+          },
+          {
+            label: "United States (California)",
+            detail:
+              "California Consumer Privacy Act (CCPA) as amended by the California Privacy Rights Act (CPRA).",
+          },
+        ],
+        footnote:
+          "This policy covers our current launch waitlist page and will be updated prior to the full SEDS SLTC platform launch.",
       },
       {
         heading: "Data We Collect",
-        body: "We collect only the email address you voluntarily submit through the launch waitlist form. This page does not use tracking cookies, advertising pixels, or collect unnecessary personal fields.",
+        body: "We collect only the email address you voluntarily submit through the launch waitlist form. No tracking cookies, advertising pixels, or extra personal profiles are collected on this page.",
       },
       {
-        heading: "Purpose of Collection",
-        body: "Your email address is used strictly to send a launch notification and essential launch-related updates for the official SEDS SLTC website. We never sell, rent, or trade your email address with third parties.",
+        heading: "Why We Collect It & Legal Basis",
+        body: "Your email address is processed strictly on your explicit consent to send an official launch notification and essential launch updates for the SEDS SLTC website. We never sell, rent, or share your email address with third-party marketers.",
       },
       {
-        heading: "Storage, Security & Retention",
-        body: "Waitlist emails are stored securely in encrypted cloud infrastructure (Supabase) with restricted server-side access controls (service_role access only via our Next.js API route; public read access disabled). Records are retained only until launch communications conclude or until you request removal.",
+        heading: "International Storage & Security",
+        body: "Emails are stored in encrypted cloud infrastructure (Supabase) with strict server-side access controls (service_role via our Next.js API route; public read disabled). Because cloud servers may be located outside your country of residence, your submission is handled under standard encrypted transport (HTTPS/TLS) and cloud security safeguards.",
       },
       {
-        heading: "Your Rights & Data Removal",
-        body: "You may request access to, correction of, or permanent deletion of your email address at any time by emailing seds@sltc.ac.lk or contacting SEDS SLTC through our official channels.",
+        heading: "Data Retention",
+        body: "Your email address is kept only until launch communications conclude or until you withdraw consent and request removal.",
       },
       {
-        heading: "Policy Updates",
-        body: "Effective December 2026. This policy will be revised before the full SEDS SLTC website launches to reflect any additional features or data practices.",
+        heading: "Your Rights (Access, Correction & Deletion)",
+        body: "Under PDPA, GDPR/UK GDPR, and CCPA/CPRA, you have the right to access, correct, export, or permanently delete your email address and withdraw consent at any time by emailing seds@sltc.ac.lk.",
       },
-    ],
+      {
+        heading: "No Sale of Personal Information",
+        body: "SEDS SLTC does not sell personal information and does not share personal data for cross-context behavioral advertising.",
+      },
+    ] as readonly PrivacyPolicySection[],
   },
 } as const;
