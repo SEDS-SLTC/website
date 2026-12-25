@@ -70,7 +70,7 @@ export const COMING_SOON_CONTENT = {
   },
   descriptor: {
     desktopTop: "STUDENTS FOR THE EXPLORATION & DEVELOPMENT OF SPACE",
-    desktopBottom: "SRI LANKA TECHNOLOGICAL CAMPUS",
+    desktopBottom: "SRI LANKA TECHNOLOGY CAMPUS",
   },
   header: {
     statusLabel: "STATUS: STANDBY",
